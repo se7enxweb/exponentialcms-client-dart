@@ -38,6 +38,7 @@ Future<void> main() async {
 Anonymous requests read what the site's Anonymous role may read. For more, send a personal API key:
 `client.addDefaultHeader('Authorization', 'Bearer expk_...')` (server-side code only, never in an app you ship).
 
+A Flutter app built on this client: [exponentialcms-example-flutter](https://github.com/se7enxweb/exponentialcms-example-flutter).
 A complete runnable example is [example/main.dart](example/main.dart): `dart run example/main.dart https://www.example.com`.
 The API reference is on [pub.dev](https://pub.dev/documentation/exponentialcms_client/latest/) and in [doc/](doc/).
 
