@@ -16,4 +16,4 @@ printf "analyzer:\n  errors:\n    unawaited_return_in_try_block: ignore\n" > ana
 for f in lib/*.dart; do sed -i "s#^part of openapi\.api;#part of 'api.dart';#" "$f"; done
 for f in lib/*/*.dart; do sed -i "s#^part of openapi\.api;#part of '../api.dart';#" "$f"; done
 for f in lib/*.dart lib/*/*.dart; do sed -i -E '/^ *\/\/\//s#([A-Za-z]*<[A-Za-z_, ]+>[A-Za-z?]*)#`\1`#g' "$f"; done
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w docker.io/library/dart:stable dart format lib example tool >/dev/null
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/w" -w /w docker.io/library/dart:stable dart format lib example tool >/dev/null
