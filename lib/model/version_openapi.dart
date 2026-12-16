@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class VersionOpenapi {
   /// Returns a new [VersionOpenapi] instance.
@@ -25,26 +25,26 @@ class VersionOpenapi {
   String hash;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is VersionOpenapi &&
-    other.version == version &&
-    other.url == url &&
-    other.hash == hash;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VersionOpenapi &&
+          other.version == version &&
+          other.url == url &&
+          other.hash == hash;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (version.hashCode) +
-    (url.hashCode) +
-    (hash.hashCode);
+      // ignore: unnecessary_parenthesis
+      (version.hashCode) + (url.hashCode) + (hash.hashCode);
 
   @override
   String toString() => 'VersionOpenapi[version=$version, url=$url, hash=$hash]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'version'] = this.version;
-      json[r'url'] = this.url;
-      json[r'hash'] = this.hash;
+    json[r'version'] = this.version;
+    json[r'url'] = this.url;
+    json[r'hash'] = this.hash;
     return json;
   }
 
@@ -60,8 +60,10 @@ class VersionOpenapi {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "VersionOpenapi[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "VersionOpenapi[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "VersionOpenapi[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "VersionOpenapi[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -75,7 +77,10 @@ class VersionOpenapi {
     return null;
   }
 
-  static List<VersionOpenapi> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<VersionOpenapi> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <VersionOpenapi>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -103,13 +108,19 @@ class VersionOpenapi {
   }
 
   // maps a json object with a list of VersionOpenapi-objects as value to a dart map
-  static Map<String, List<VersionOpenapi>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<VersionOpenapi>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<VersionOpenapi>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = VersionOpenapi.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = VersionOpenapi.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -122,4 +133,3 @@ class VersionOpenapi {
     'hash',
   };
 }
-

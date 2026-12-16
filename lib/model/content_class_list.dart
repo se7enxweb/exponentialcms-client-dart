@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class ContentClassList {
   /// Returns a new [ContentClassList] instance.
@@ -22,23 +22,24 @@ class ContentClassList {
   String schemaHash;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is ContentClassList &&
-    _deepEquality.equals(other.items, items) &&
-    other.schemaHash == schemaHash;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContentClassList &&
+          _deepEquality.equals(other.items, items) &&
+          other.schemaHash == schemaHash;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (items.hashCode) +
-    (schemaHash.hashCode);
+      // ignore: unnecessary_parenthesis
+      (items.hashCode) + (schemaHash.hashCode);
 
   @override
   String toString() => 'ContentClassList[items=$items, schemaHash=$schemaHash]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'items'] = this.items;
-      json[r'schemaHash'] = this.schemaHash;
+    json[r'items'] = this.items;
+    json[r'schemaHash'] = this.schemaHash;
     return json;
   }
 
@@ -54,8 +55,10 @@ class ContentClassList {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "ContentClassList[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "ContentClassList[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "ContentClassList[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "ContentClassList[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -68,7 +71,10 @@ class ContentClassList {
     return null;
   }
 
-  static List<ContentClassList> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<ContentClassList> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <ContentClassList>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -96,13 +102,19 @@ class ContentClassList {
   }
 
   // maps a json object with a list of ContentClassList-objects as value to a dart map
-  static Map<String, List<ContentClassList>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<ContentClassList>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<ContentClassList>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = ContentClassList.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = ContentClassList.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -114,4 +126,3 @@ class ContentClassList {
     'schemaHash',
   };
 }
-

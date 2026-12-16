@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class BinaryFile {
   /// Returns a new [BinaryFile] instance.
@@ -32,30 +32,33 @@ class BinaryFile {
   /// The name of the file in the storage.
   String? storedName;
 
-  /// The file in the storage, as a design links it (/var/site/storage/original/image/<name>).
+  /// The file in the storage, as a design links it (/var/site/storage/original/image/`<name>`).
   String? path;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is BinaryFile &&
-    other.fileName == fileName &&
-    other.mimeType == mimeType &&
-    other.size == size &&
-    other.url == url &&
-    other.storedName == storedName &&
-    other.path == path;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is BinaryFile &&
+          other.fileName == fileName &&
+          other.mimeType == mimeType &&
+          other.size == size &&
+          other.url == url &&
+          other.storedName == storedName &&
+          other.path == path;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (fileName == null ? 0 : fileName!.hashCode) +
-    (mimeType == null ? 0 : mimeType!.hashCode) +
-    (size == null ? 0 : size!.hashCode) +
-    (url == null ? 0 : url!.hashCode) +
-    (storedName == null ? 0 : storedName!.hashCode) +
-    (path == null ? 0 : path!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (fileName == null ? 0 : fileName!.hashCode) +
+      (mimeType == null ? 0 : mimeType!.hashCode) +
+      (size == null ? 0 : size!.hashCode) +
+      (url == null ? 0 : url!.hashCode) +
+      (storedName == null ? 0 : storedName!.hashCode) +
+      (path == null ? 0 : path!.hashCode);
 
   @override
-  String toString() => 'BinaryFile[fileName=$fileName, mimeType=$mimeType, size=$size, url=$url, storedName=$storedName, path=$path]';
+  String toString() =>
+      'BinaryFile[fileName=$fileName, mimeType=$mimeType, size=$size, url=$url, storedName=$storedName, path=$path]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -104,8 +107,10 @@ class BinaryFile {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "BinaryFile[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "BinaryFile[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "BinaryFile[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "BinaryFile[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -122,7 +127,10 @@ class BinaryFile {
     return null;
   }
 
-  static List<BinaryFile> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<BinaryFile> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <BinaryFile>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -150,13 +158,19 @@ class BinaryFile {
   }
 
   // maps a json object with a list of BinaryFile-objects as value to a dart map
-  static Map<String, List<BinaryFile>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<BinaryFile>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<BinaryFile>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = BinaryFile.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = BinaryFile.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -172,4 +186,3 @@ class BinaryFile {
     'path',
   };
 }
-

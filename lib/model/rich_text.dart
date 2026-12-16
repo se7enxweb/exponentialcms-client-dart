@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class RichText {
   /// Returns a new [RichText] instance.
@@ -32,22 +32,25 @@ class RichText {
   List<RichTextLink> links;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is RichText &&
-    other.html == html &&
-    other.text == text &&
-    other.xml == xml &&
-    _deepEquality.equals(other.links, links);
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RichText &&
+          other.html == html &&
+          other.text == text &&
+          other.xml == xml &&
+          _deepEquality.equals(other.links, links);
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (html == null ? 0 : html!.hashCode) +
-    (text == null ? 0 : text!.hashCode) +
-    (xml == null ? 0 : xml!.hashCode) +
-    (links.hashCode);
+      // ignore: unnecessary_parenthesis
+      (html == null ? 0 : html!.hashCode) +
+      (text == null ? 0 : text!.hashCode) +
+      (xml == null ? 0 : xml!.hashCode) +
+      (links.hashCode);
 
   @override
-  String toString() => 'RichText[html=$html, text=$text, xml=$xml, links=$links]';
+  String toString() =>
+      'RichText[html=$html, text=$text, xml=$xml, links=$links]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -66,7 +69,7 @@ class RichText {
     } else {
       json[r'xml'] = null;
     }
-      json[r'links'] = this.links;
+    json[r'links'] = this.links;
     return json;
   }
 
@@ -82,8 +85,10 @@ class RichText {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "RichText[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "RichText[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "RichText[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "RichText[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -98,7 +103,10 @@ class RichText {
     return null;
   }
 
-  static List<RichText> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<RichText> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <RichText>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -126,13 +134,19 @@ class RichText {
   }
 
   // maps a json object with a list of RichText-objects as value to a dart map
-  static Map<String, List<RichText>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<RichText>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<RichText>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = RichText.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = RichText.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -146,4 +160,3 @@ class RichText {
     'links',
   };
 }
-

@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Option {
   /// Returns a new [Option] instance.
@@ -25,20 +25,23 @@ class Option {
   num? additionalPrice;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Option &&
-    other.id == id &&
-    other.value == value &&
-    other.additionalPrice == additionalPrice;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Option &&
+          other.id == id &&
+          other.value == value &&
+          other.additionalPrice == additionalPrice;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id!.hashCode) +
-    (value == null ? 0 : value!.hashCode) +
-    (additionalPrice == null ? 0 : additionalPrice!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (id == null ? 0 : id!.hashCode) +
+      (value == null ? 0 : value!.hashCode) +
+      (additionalPrice == null ? 0 : additionalPrice!.hashCode);
 
   @override
-  String toString() => 'Option[id=$id, value=$value, additionalPrice=$additionalPrice]';
+  String toString() =>
+      'Option[id=$id, value=$value, additionalPrice=$additionalPrice]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -72,8 +75,10 @@ class Option {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Option[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Option[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Option[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Option[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -89,7 +94,10 @@ class Option {
     return null;
   }
 
-  static List<Option> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Option> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Option>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -117,13 +125,19 @@ class Option {
   }
 
   // maps a json object with a list of Option-objects as value to a dart map
-  static Map<String, List<Option>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Option>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Option>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Option.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Option.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -136,4 +150,3 @@ class Option {
     'additionalPrice',
   };
 }
-

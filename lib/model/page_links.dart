@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class PageLinks {
   /// Returns a new [PageLinks] instance.
@@ -25,24 +25,26 @@ class PageLinks {
   String? prev;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is PageLinks &&
-    other.self == self &&
-    other.next == next &&
-    other.prev == prev;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PageLinks &&
+          other.self == self &&
+          other.next == next &&
+          other.prev == prev;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (self.hashCode) +
-    (next == null ? 0 : next!.hashCode) +
-    (prev == null ? 0 : prev!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (self.hashCode) +
+      (next == null ? 0 : next!.hashCode) +
+      (prev == null ? 0 : prev!.hashCode);
 
   @override
   String toString() => 'PageLinks[self=$self, next=$next, prev=$prev]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'self'] = this.self;
+    json[r'self'] = this.self;
     if (this.next != null) {
       json[r'next'] = this.next;
     } else {
@@ -68,8 +70,10 @@ class PageLinks {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "PageLinks[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "PageLinks[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "PageLinks[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "PageLinks[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -83,7 +87,10 @@ class PageLinks {
     return null;
   }
 
-  static List<PageLinks> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<PageLinks> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <PageLinks>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -111,13 +118,19 @@ class PageLinks {
   }
 
   // maps a json object with a list of PageLinks-objects as value to a dart map
-  static Map<String, List<PageLinks>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<PageLinks>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<PageLinks>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = PageLinks.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = PageLinks.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -130,4 +143,3 @@ class PageLinks {
     'prev',
   };
 }
-

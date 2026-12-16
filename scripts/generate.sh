@@ -11,3 +11,9 @@ sed -i "s/^  intl: any\$/  intl: \x27>=0.17.0 <1.0.0\x27/" pubspec.yaml
 # pub.dev: the issue tracker, and the analyzer findings of the generated client (not ours to edit) left out of its score
 grep -q "^issue_tracker:" pubspec.yaml || sed -i "/^repository:/a issue_tracker: https://github.com/se7enxweb/exponentialcms-client-dart/issues" pubspec.yaml
 printf "analyzer:\n  errors:\n    unawaited_return_in_try_block: ignore\n" > analysis_options.yaml
+# pub.dev static analysis (the lints the score uses): part-of with a URI instead of the library name, angle brackets in
+# doc comments as code, and the Dart formatter over the generated code
+for f in lib/*.dart; do sed -i "s#^part of openapi\.api;#part of 'api.dart';#" "$f"; done
+for f in lib/*/*.dart; do sed -i "s#^part of openapi\.api;#part of '../api.dart';#" "$f"; done
+for f in lib/*.dart lib/*/*.dart; do sed -i -E '/^ *\/\/\//s#([A-Za-z]*<[A-Za-z_, ]+>[A-Za-z?]*)#`\1`#g' "$f"; done
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w docker.io/library/dart:stable dart format lib example tool >/dev/null

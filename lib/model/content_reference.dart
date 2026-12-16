@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class ContentReference {
   /// Returns a new [ContentReference] instance.
@@ -37,35 +37,38 @@ class ContentReference {
   String href;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is ContentReference &&
-    other.id == id &&
-    other.remoteId == remoteId &&
-    other.classIdentifier == classIdentifier &&
-    other.name == name &&
-    other.mainLocationId == mainLocationId &&
-    other.url == url &&
-    other.href == href;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContentReference &&
+          other.id == id &&
+          other.remoteId == remoteId &&
+          other.classIdentifier == classIdentifier &&
+          other.name == name &&
+          other.mainLocationId == mainLocationId &&
+          other.url == url &&
+          other.href == href;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (id.hashCode) +
-    (remoteId.hashCode) +
-    (classIdentifier.hashCode) +
-    (name.hashCode) +
-    (mainLocationId == null ? 0 : mainLocationId!.hashCode) +
-    (url == null ? 0 : url!.hashCode) +
-    (href.hashCode);
+      // ignore: unnecessary_parenthesis
+      (id.hashCode) +
+      (remoteId.hashCode) +
+      (classIdentifier.hashCode) +
+      (name.hashCode) +
+      (mainLocationId == null ? 0 : mainLocationId!.hashCode) +
+      (url == null ? 0 : url!.hashCode) +
+      (href.hashCode);
 
   @override
-  String toString() => 'ContentReference[id=$id, remoteId=$remoteId, classIdentifier=$classIdentifier, name=$name, mainLocationId=$mainLocationId, url=$url, href=$href]';
+  String toString() =>
+      'ContentReference[id=$id, remoteId=$remoteId, classIdentifier=$classIdentifier, name=$name, mainLocationId=$mainLocationId, url=$url, href=$href]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = this.id;
-      json[r'remoteId'] = this.remoteId;
-      json[r'classIdentifier'] = this.classIdentifier;
-      json[r'name'] = this.name;
+    json[r'id'] = this.id;
+    json[r'remoteId'] = this.remoteId;
+    json[r'classIdentifier'] = this.classIdentifier;
+    json[r'name'] = this.name;
     if (this.mainLocationId != null) {
       json[r'mainLocationId'] = this.mainLocationId;
     } else {
@@ -76,7 +79,7 @@ class ContentReference {
     } else {
       json[r'url'] = null;
     }
-      json[r'href'] = this.href;
+    json[r'href'] = this.href;
     return json;
   }
 
@@ -92,8 +95,10 @@ class ContentReference {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "ContentReference[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "ContentReference[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "ContentReference[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "ContentReference[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -111,7 +116,10 @@ class ContentReference {
     return null;
   }
 
-  static List<ContentReference> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<ContentReference> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <ContentReference>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -139,13 +147,19 @@ class ContentReference {
   }
 
   // maps a json object with a list of ContentReference-objects as value to a dart map
-  static Map<String, List<ContentReference>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<ContentReference>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<ContentReference>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = ContentReference.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = ContentReference.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -162,4 +176,3 @@ class ContentReference {
     'href',
   };
 }
-

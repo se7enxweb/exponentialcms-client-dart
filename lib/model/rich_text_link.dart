@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class RichTextLink {
   /// Returns a new [RichTextLink] instance.
@@ -48,30 +48,33 @@ class RichTextLink {
   String? anchor;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is RichTextLink &&
-    other.urlId == urlId &&
-    other.url == url &&
-    other.nodeId == nodeId &&
-    other.objectId == objectId &&
-    other.nodeRemoteId == nodeRemoteId &&
-    other.objectRemoteId == objectRemoteId &&
-    other.href == href &&
-    other.anchor == anchor;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RichTextLink &&
+          other.urlId == urlId &&
+          other.url == url &&
+          other.nodeId == nodeId &&
+          other.objectId == objectId &&
+          other.nodeRemoteId == nodeRemoteId &&
+          other.objectRemoteId == objectRemoteId &&
+          other.href == href &&
+          other.anchor == anchor;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (urlId == null ? 0 : urlId!.hashCode) +
-    (url == null ? 0 : url!.hashCode) +
-    (nodeId == null ? 0 : nodeId!.hashCode) +
-    (objectId == null ? 0 : objectId!.hashCode) +
-    (nodeRemoteId == null ? 0 : nodeRemoteId!.hashCode) +
-    (objectRemoteId == null ? 0 : objectRemoteId!.hashCode) +
-    (href == null ? 0 : href!.hashCode) +
-    (anchor == null ? 0 : anchor!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (urlId == null ? 0 : urlId!.hashCode) +
+      (url == null ? 0 : url!.hashCode) +
+      (nodeId == null ? 0 : nodeId!.hashCode) +
+      (objectId == null ? 0 : objectId!.hashCode) +
+      (nodeRemoteId == null ? 0 : nodeRemoteId!.hashCode) +
+      (objectRemoteId == null ? 0 : objectRemoteId!.hashCode) +
+      (href == null ? 0 : href!.hashCode) +
+      (anchor == null ? 0 : anchor!.hashCode);
 
   @override
-  String toString() => 'RichTextLink[urlId=$urlId, url=$url, nodeId=$nodeId, objectId=$objectId, nodeRemoteId=$nodeRemoteId, objectRemoteId=$objectRemoteId, href=$href, anchor=$anchor]';
+  String toString() =>
+      'RichTextLink[urlId=$urlId, url=$url, nodeId=$nodeId, objectId=$objectId, nodeRemoteId=$nodeRemoteId, objectRemoteId=$objectRemoteId, href=$href, anchor=$anchor]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -130,8 +133,10 @@ class RichTextLink {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "RichTextLink[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "RichTextLink[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "RichTextLink[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "RichTextLink[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -150,7 +155,10 @@ class RichTextLink {
     return null;
   }
 
-  static List<RichTextLink> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<RichTextLink> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <RichTextLink>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -178,13 +186,19 @@ class RichTextLink {
   }
 
   // maps a json object with a list of RichTextLink-objects as value to a dart map
-  static Map<String, List<RichTextLink>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<RichTextLink>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<RichTextLink>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = RichTextLink.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = RichTextLink.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -202,4 +216,3 @@ class RichTextLink {
     'anchor',
   };
 }
-

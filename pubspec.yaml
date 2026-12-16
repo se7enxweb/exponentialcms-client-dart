@@ -3,7 +3,7 @@
 #
 
 name: 'exponentialcms_client'
-version: '0.0.1'
+version: '0.0.2'
 description: 'The Exponential CMS content REST API client, generated from the kernel contract (OpenAPI 3.1).'
 homepage: 'https://github.com/se7enxweb/exponentialcms-client-dart'
 repository: https://github.com/se7enxweb/exponentialcms-client-dart

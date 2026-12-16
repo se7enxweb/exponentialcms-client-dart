@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Image {
   /// Returns a new [Image] instance.
@@ -37,28 +37,31 @@ class Image {
   List<ImageVariation> variations;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Image &&
-    other.alt == alt &&
-    other.url == url &&
-    other.width == width &&
-    other.height == height &&
-    other.mimeType == mimeType &&
-    other.focalPoint == focalPoint &&
-    _deepEquality.equals(other.variations, variations);
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Image &&
+          other.alt == alt &&
+          other.url == url &&
+          other.width == width &&
+          other.height == height &&
+          other.mimeType == mimeType &&
+          other.focalPoint == focalPoint &&
+          _deepEquality.equals(other.variations, variations);
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (alt == null ? 0 : alt!.hashCode) +
-    (url == null ? 0 : url!.hashCode) +
-    (width == null ? 0 : width!.hashCode) +
-    (height == null ? 0 : height!.hashCode) +
-    (mimeType == null ? 0 : mimeType!.hashCode) +
-    (focalPoint == null ? 0 : focalPoint!.hashCode) +
-    (variations.hashCode);
+      // ignore: unnecessary_parenthesis
+      (alt == null ? 0 : alt!.hashCode) +
+      (url == null ? 0 : url!.hashCode) +
+      (width == null ? 0 : width!.hashCode) +
+      (height == null ? 0 : height!.hashCode) +
+      (mimeType == null ? 0 : mimeType!.hashCode) +
+      (focalPoint == null ? 0 : focalPoint!.hashCode) +
+      (variations.hashCode);
 
   @override
-  String toString() => 'Image[alt=$alt, url=$url, width=$width, height=$height, mimeType=$mimeType, focalPoint=$focalPoint, variations=$variations]';
+  String toString() =>
+      'Image[alt=$alt, url=$url, width=$width, height=$height, mimeType=$mimeType, focalPoint=$focalPoint, variations=$variations]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -92,7 +95,7 @@ class Image {
     } else {
       json[r'focalPoint'] = null;
     }
-      json[r'variations'] = this.variations;
+    json[r'variations'] = this.variations;
     return json;
   }
 
@@ -108,8 +111,10 @@ class Image {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Image[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Image[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Image[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Image[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -127,7 +132,10 @@ class Image {
     return null;
   }
 
-  static List<Image> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Image> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Image>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -155,13 +163,19 @@ class Image {
   }
 
   // maps a json object with a list of Image-objects as value to a dart map
-  static Map<String, List<Image>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Image>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Image>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Image.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Image.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -178,4 +192,3 @@ class Image {
     'variations',
   };
 }
-

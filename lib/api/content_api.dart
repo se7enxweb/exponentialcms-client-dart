@@ -8,11 +8,11 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
-
+part of '../api.dart';
 
 class ContentApi {
-  ContentApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ContentApi([ApiClient? apiClient])
+      : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -33,10 +33,15 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Response> getContentWithHttpInfo(int contentId, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
+  Future<Response> getContentWithHttpInfo(
+    int contentId, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
-    final path = r'/content/{contentId}'
-      .replaceAll('{contentId}', contentId.toString());
+    final path =
+        r'/content/{contentId}'.replaceAll('{contentId}', contentId.toString());
 
     // ignore: prefer_final_locals
     Object? postBody;
@@ -57,7 +62,6 @@ class ContentApi {
     }
 
     const contentTypes = <String>[];
-
 
     return apiClient.invokeAPI(
       path,
@@ -85,17 +89,30 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Content?> getContent(int contentId, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
-    final response = await getContentWithHttpInfo(contentId,  lang: lang, imageAliases: imageAliases, ifNoneMatch: ifNoneMatch, );
+  Future<Content?> getContent(
+    int contentId, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
+    final response = await getContentWithHttpInfo(
+      contentId,
+      lang: lang,
+      imageAliases: imageAliases,
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'Content',) as Content;
-    
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'Content',
+      ) as Content;
     }
     return null;
   }
@@ -117,10 +134,15 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Response> getContentByRemoteIdWithHttpInfo(String remoteId, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
+  Future<Response> getContentByRemoteIdWithHttpInfo(
+    String remoteId, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
-    final path = r'/content/remote/{remoteId}'
-      .replaceAll('{remoteId}', remoteId);
+    final path =
+        r'/content/remote/{remoteId}'.replaceAll('{remoteId}', remoteId);
 
     // ignore: prefer_final_locals
     Object? postBody;
@@ -141,7 +163,6 @@ class ContentApi {
     }
 
     const contentTypes = <String>[];
-
 
     return apiClient.invokeAPI(
       path,
@@ -169,17 +190,30 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Content?> getContentByRemoteId(String remoteId, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
-    final response = await getContentByRemoteIdWithHttpInfo(remoteId,  lang: lang, imageAliases: imageAliases, ifNoneMatch: ifNoneMatch, );
+  Future<Content?> getContentByRemoteId(
+    String remoteId, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
+    final response = await getContentByRemoteIdWithHttpInfo(
+      remoteId,
+      lang: lang,
+      imageAliases: imageAliases,
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'Content',) as Content;
-    
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'Content',
+      ) as Content;
     }
     return null;
   }
@@ -201,10 +235,15 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Response> getLocationWithHttpInfo(int locationId, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
+  Future<Response> getLocationWithHttpInfo(
+    int locationId, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/locations/{locationId}'
-      .replaceAll('{locationId}', locationId.toString());
+        .replaceAll('{locationId}', locationId.toString());
 
     // ignore: prefer_final_locals
     Object? postBody;
@@ -225,7 +264,6 @@ class ContentApi {
     }
 
     const contentTypes = <String>[];
-
 
     return apiClient.invokeAPI(
       path,
@@ -253,17 +291,30 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Content?> getLocation(int locationId, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
-    final response = await getLocationWithHttpInfo(locationId,  lang: lang, imageAliases: imageAliases, ifNoneMatch: ifNoneMatch, );
+  Future<Content?> getLocation(
+    int locationId, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
+    final response = await getLocationWithHttpInfo(
+      locationId,
+      lang: lang,
+      imageAliases: imageAliases,
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'Content',) as Content;
-    
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'Content',
+      ) as Content;
     }
     return null;
   }
@@ -303,10 +354,21 @@ class ContentApi {
   ///
   /// * [int] depth:
   ///   How deep (default 1: the children).
-  Future<Response> listChildrenWithHttpInfo(int locationId, { String? lang, String? imageAliases, int? limit, int? offset, String? cursor, String? sort, String? order, String? class_, int? depth, }) async {
+  Future<Response> listChildrenWithHttpInfo(
+    int locationId, {
+    String? lang,
+    String? imageAliases,
+    int? limit,
+    int? offset,
+    String? cursor,
+    String? sort,
+    String? order,
+    String? class_,
+    int? depth,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/locations/{locationId}/children'
-      .replaceAll('{locationId}', locationId.toString());
+        .replaceAll('{locationId}', locationId.toString());
 
     // ignore: prefer_final_locals
     Object? postBody;
@@ -345,7 +407,6 @@ class ContentApi {
 
     const contentTypes = <String>[];
 
-
     return apiClient.invokeAPI(
       path,
       'GET',
@@ -390,17 +451,42 @@ class ContentApi {
   ///
   /// * [int] depth:
   ///   How deep (default 1: the children).
-  Future<ContentPage?> listChildren(int locationId, { String? lang, String? imageAliases, int? limit, int? offset, String? cursor, String? sort, String? order, String? class_, int? depth, }) async {
-    final response = await listChildrenWithHttpInfo(locationId,  lang: lang, imageAliases: imageAliases, limit: limit, offset: offset, cursor: cursor, sort: sort, order: order, class_: class_, depth: depth, );
+  Future<ContentPage?> listChildren(
+    int locationId, {
+    String? lang,
+    String? imageAliases,
+    int? limit,
+    int? offset,
+    String? cursor,
+    String? sort,
+    String? order,
+    String? class_,
+    int? depth,
+  }) async {
+    final response = await listChildrenWithHttpInfo(
+      locationId,
+      lang: lang,
+      imageAliases: imageAliases,
+      limit: limit,
+      offset: offset,
+      cursor: cursor,
+      sort: sort,
+      order: order,
+      class_: class_,
+      depth: depth,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ContentPage',) as ContentPage;
-    
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'ContentPage',
+      ) as ContentPage;
     }
     return null;
   }
@@ -422,7 +508,12 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Response> resolvePathWithHttpInfo(String path, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
+  Future<Response> resolvePathWithHttpInfo(
+    String path, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/resolve';
 
@@ -433,7 +524,7 @@ class ContentApi {
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_queryParams('', 'path', path));
+    queryParams.addAll(_queryParams('', 'path', path));
     if (lang != null) {
       queryParams.addAll(_queryParams('', 'lang', lang));
     }
@@ -446,7 +537,6 @@ class ContentApi {
     }
 
     const contentTypes = <String>[];
-
 
     return apiClient.invokeAPI(
       path,
@@ -474,17 +564,30 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Content?> resolvePath(String path, { String? lang, String? imageAliases, String? ifNoneMatch, }) async {
-    final response = await resolvePathWithHttpInfo(path,  lang: lang, imageAliases: imageAliases, ifNoneMatch: ifNoneMatch, );
+  Future<Content?> resolvePath(
+    String path, {
+    String? lang,
+    String? imageAliases,
+    String? ifNoneMatch,
+  }) async {
+    final response = await resolvePathWithHttpInfo(
+      path,
+      lang: lang,
+      imageAliases: imageAliases,
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'Content',) as Content;
-    
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'Content',
+      ) as Content;
     }
     return null;
   }
@@ -518,7 +621,16 @@ class ContentApi {
   ///
   /// * [String] cursor:
   ///   The nextCursor of the page before (instead of offset).
-  Future<Response> searchWithHttpInfo(String q, { String? class_, int? parentLocationId, String? lang, String? imageAliases, int? limit, int? offset, String? cursor, }) async {
+  Future<Response> searchWithHttpInfo(
+    String q, {
+    String? class_,
+    int? parentLocationId,
+    String? lang,
+    String? imageAliases,
+    int? limit,
+    int? offset,
+    String? cursor,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/search';
 
@@ -529,12 +641,13 @@ class ContentApi {
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_queryParams('', 'q', q));
+    queryParams.addAll(_queryParams('', 'q', q));
     if (class_ != null) {
       queryParams.addAll(_queryParams('', 'class', class_));
     }
     if (parentLocationId != null) {
-      queryParams.addAll(_queryParams('', 'parentLocationId', parentLocationId));
+      queryParams
+          .addAll(_queryParams('', 'parentLocationId', parentLocationId));
     }
     if (lang != null) {
       queryParams.addAll(_queryParams('', 'lang', lang));
@@ -554,7 +667,6 @@ class ContentApi {
 
     const contentTypes = <String>[];
 
-
     return apiClient.invokeAPI(
       path,
       'GET',
@@ -593,17 +705,38 @@ class ContentApi {
   ///
   /// * [String] cursor:
   ///   The nextCursor of the page before (instead of offset).
-  Future<ContentPage?> search(String q, { String? class_, int? parentLocationId, String? lang, String? imageAliases, int? limit, int? offset, String? cursor, }) async {
-    final response = await searchWithHttpInfo(q,  class_: class_, parentLocationId: parentLocationId, lang: lang, imageAliases: imageAliases, limit: limit, offset: offset, cursor: cursor, );
+  Future<ContentPage?> search(
+    String q, {
+    String? class_,
+    int? parentLocationId,
+    String? lang,
+    String? imageAliases,
+    int? limit,
+    int? offset,
+    String? cursor,
+  }) async {
+    final response = await searchWithHttpInfo(
+      q,
+      class_: class_,
+      parentLocationId: parentLocationId,
+      lang: lang,
+      imageAliases: imageAliases,
+      limit: limit,
+      offset: offset,
+      cursor: cursor,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ContentPage',) as ContentPage;
-    
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'ContentPage',
+      ) as ContentPage;
     }
     return null;
   }

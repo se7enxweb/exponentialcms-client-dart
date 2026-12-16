@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class EnhancedLink {
   /// Returns a new [EnhancedLink] instance.
@@ -43,30 +43,33 @@ class EnhancedLink {
   ContentReference? content;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is EnhancedLink &&
-    other.type == type &&
-    other.url == url &&
-    other.label == label &&
-    other.target == target &&
-    other.suffix == suffix &&
-    other.rel == rel &&
-    other.reference == reference &&
-    other.content == content;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is EnhancedLink &&
+          other.type == type &&
+          other.url == url &&
+          other.label == label &&
+          other.target == target &&
+          other.suffix == suffix &&
+          other.rel == rel &&
+          other.reference == reference &&
+          other.content == content;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type!.hashCode) +
-    (url == null ? 0 : url!.hashCode) +
-    (label == null ? 0 : label!.hashCode) +
-    (target == null ? 0 : target!.hashCode) +
-    (suffix == null ? 0 : suffix!.hashCode) +
-    (rel == null ? 0 : rel!.hashCode) +
-    (reference == null ? 0 : reference!.hashCode) +
-    (content == null ? 0 : content!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (type == null ? 0 : type!.hashCode) +
+      (url == null ? 0 : url!.hashCode) +
+      (label == null ? 0 : label!.hashCode) +
+      (target == null ? 0 : target!.hashCode) +
+      (suffix == null ? 0 : suffix!.hashCode) +
+      (rel == null ? 0 : rel!.hashCode) +
+      (reference == null ? 0 : reference!.hashCode) +
+      (content == null ? 0 : content!.hashCode);
 
   @override
-  String toString() => 'EnhancedLink[type=$type, url=$url, label=$label, target=$target, suffix=$suffix, rel=$rel, reference=$reference, content=$content]';
+  String toString() =>
+      'EnhancedLink[type=$type, url=$url, label=$label, target=$target, suffix=$suffix, rel=$rel, reference=$reference, content=$content]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -125,8 +128,10 @@ class EnhancedLink {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "EnhancedLink[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "EnhancedLink[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "EnhancedLink[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "EnhancedLink[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -145,7 +150,10 @@ class EnhancedLink {
     return null;
   }
 
-  static List<EnhancedLink> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<EnhancedLink> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <EnhancedLink>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -173,13 +181,19 @@ class EnhancedLink {
   }
 
   // maps a json object with a list of EnhancedLink-objects as value to a dart map
-  static Map<String, List<EnhancedLink>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<EnhancedLink>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<EnhancedLink>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = EnhancedLink.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = EnhancedLink.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -220,9 +234,13 @@ class EnhancedLinkTypeEnum {
     external_,
   ];
 
-  static EnhancedLinkTypeEnum? fromJson(dynamic value) => EnhancedLinkTypeEnumTypeTransformer().decode(value);
+  static EnhancedLinkTypeEnum? fromJson(dynamic value) =>
+      EnhancedLinkTypeEnumTypeTransformer().decode(value);
 
-  static List<EnhancedLinkTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<EnhancedLinkTypeEnum> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <EnhancedLinkTypeEnum>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -239,7 +257,8 @@ class EnhancedLinkTypeEnum {
 /// Transformation class that can [encode] an instance of [EnhancedLinkTypeEnum] to String,
 /// and [decode] dynamic data back to [EnhancedLinkTypeEnum].
 class EnhancedLinkTypeEnumTypeTransformer {
-  factory EnhancedLinkTypeEnumTypeTransformer() => _instance ??= const EnhancedLinkTypeEnumTypeTransformer._();
+  factory EnhancedLinkTypeEnumTypeTransformer() =>
+      _instance ??= const EnhancedLinkTypeEnumTypeTransformer._();
 
   const EnhancedLinkTypeEnumTypeTransformer._();
 
@@ -256,8 +275,10 @@ class EnhancedLinkTypeEnumTypeTransformer {
   EnhancedLinkTypeEnum? decode(dynamic data, {bool allowNull = true}) {
     if (data != null) {
       switch (data) {
-        case r'internal': return EnhancedLinkTypeEnum.internal;
-        case r'external': return EnhancedLinkTypeEnum.external_;
+        case r'internal':
+          return EnhancedLinkTypeEnum.internal;
+        case r'external':
+          return EnhancedLinkTypeEnum.external_;
         default:
           if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -270,5 +291,3 @@ class EnhancedLinkTypeEnumTypeTransformer {
   /// Singleton [EnhancedLinkTypeEnumTypeTransformer] instance.
   static EnhancedLinkTypeEnumTypeTransformer? _instance;
 }
-
-

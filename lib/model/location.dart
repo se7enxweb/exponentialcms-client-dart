@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Location {
   /// Returns a new [Location] instance.
@@ -52,42 +52,45 @@ class Location {
   String childrenHref;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Location &&
-    other.id == id &&
-    other.remoteId == remoteId &&
-    other.parentId == parentId &&
-    other.contentId == contentId &&
-    other.depth == depth &&
-    other.pathString == pathString &&
-    other.priority == priority &&
-    other.hidden == hidden &&
-    other.invisible == invisible &&
-    other.urlAlias == urlAlias &&
-    other.href == href &&
-    other.childrenHref == childrenHref;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Location &&
+          other.id == id &&
+          other.remoteId == remoteId &&
+          other.parentId == parentId &&
+          other.contentId == contentId &&
+          other.depth == depth &&
+          other.pathString == pathString &&
+          other.priority == priority &&
+          other.hidden == hidden &&
+          other.invisible == invisible &&
+          other.urlAlias == urlAlias &&
+          other.href == href &&
+          other.childrenHref == childrenHref;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (id.hashCode) +
-    (remoteId == null ? 0 : remoteId!.hashCode) +
-    (parentId == null ? 0 : parentId!.hashCode) +
-    (contentId.hashCode) +
-    (depth.hashCode) +
-    (pathString.hashCode) +
-    (priority.hashCode) +
-    (hidden.hashCode) +
-    (invisible.hashCode) +
-    (urlAlias == null ? 0 : urlAlias!.hashCode) +
-    (href.hashCode) +
-    (childrenHref.hashCode);
+      // ignore: unnecessary_parenthesis
+      (id.hashCode) +
+      (remoteId == null ? 0 : remoteId!.hashCode) +
+      (parentId == null ? 0 : parentId!.hashCode) +
+      (contentId.hashCode) +
+      (depth.hashCode) +
+      (pathString.hashCode) +
+      (priority.hashCode) +
+      (hidden.hashCode) +
+      (invisible.hashCode) +
+      (urlAlias == null ? 0 : urlAlias!.hashCode) +
+      (href.hashCode) +
+      (childrenHref.hashCode);
 
   @override
-  String toString() => 'Location[id=$id, remoteId=$remoteId, parentId=$parentId, contentId=$contentId, depth=$depth, pathString=$pathString, priority=$priority, hidden=$hidden, invisible=$invisible, urlAlias=$urlAlias, href=$href, childrenHref=$childrenHref]';
+  String toString() =>
+      'Location[id=$id, remoteId=$remoteId, parentId=$parentId, contentId=$contentId, depth=$depth, pathString=$pathString, priority=$priority, hidden=$hidden, invisible=$invisible, urlAlias=$urlAlias, href=$href, childrenHref=$childrenHref]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = this.id;
+    json[r'id'] = this.id;
     if (this.remoteId != null) {
       json[r'remoteId'] = this.remoteId;
     } else {
@@ -98,19 +101,19 @@ class Location {
     } else {
       json[r'parentId'] = null;
     }
-      json[r'contentId'] = this.contentId;
-      json[r'depth'] = this.depth;
-      json[r'pathString'] = this.pathString;
-      json[r'priority'] = this.priority;
-      json[r'hidden'] = this.hidden;
-      json[r'invisible'] = this.invisible;
+    json[r'contentId'] = this.contentId;
+    json[r'depth'] = this.depth;
+    json[r'pathString'] = this.pathString;
+    json[r'priority'] = this.priority;
+    json[r'hidden'] = this.hidden;
+    json[r'invisible'] = this.invisible;
     if (this.urlAlias != null) {
       json[r'urlAlias'] = this.urlAlias;
     } else {
       json[r'urlAlias'] = null;
     }
-      json[r'href'] = this.href;
-      json[r'childrenHref'] = this.childrenHref;
+    json[r'href'] = this.href;
+    json[r'childrenHref'] = this.childrenHref;
     return json;
   }
 
@@ -126,8 +129,10 @@ class Location {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Location[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Location[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Location[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Location[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -150,7 +155,10 @@ class Location {
     return null;
   }
 
-  static List<Location> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Location> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Location>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -178,13 +186,19 @@ class Location {
   }
 
   // maps a json object with a list of Location-objects as value to a dart map
-  static Map<String, List<Location>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Location>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Location>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Location.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Location.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -206,4 +220,3 @@ class Location {
     'childrenHref',
   };
 }
-

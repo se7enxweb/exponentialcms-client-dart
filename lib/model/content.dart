@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Content {
   /// Returns a new [Content] instance.
@@ -72,68 +72,71 @@ class Content {
   Map<String, Object> fields;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Content &&
-    other.id == id &&
-    other.remoteId == remoteId &&
-    other.classIdentifier == classIdentifier &&
-    other.className == className &&
-    other.name == name &&
-    other.language == language &&
-    _deepEquality.equals(other.languages, languages) &&
-    other.mainLanguage == mainLanguage &&
-    other.published == published &&
-    other.modified == modified &&
-    other.ownerId == ownerId &&
-    other.sectionId == sectionId &&
-    other.mainLocationId == mainLocationId &&
-    other.url == url &&
-    other.location == location &&
-    other.href == href &&
-    _deepEquality.equals(other.fields, fields);
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Content &&
+          other.id == id &&
+          other.remoteId == remoteId &&
+          other.classIdentifier == classIdentifier &&
+          other.className == className &&
+          other.name == name &&
+          other.language == language &&
+          _deepEquality.equals(other.languages, languages) &&
+          other.mainLanguage == mainLanguage &&
+          other.published == published &&
+          other.modified == modified &&
+          other.ownerId == ownerId &&
+          other.sectionId == sectionId &&
+          other.mainLocationId == mainLocationId &&
+          other.url == url &&
+          other.location == location &&
+          other.href == href &&
+          _deepEquality.equals(other.fields, fields);
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (id.hashCode) +
-    (remoteId.hashCode) +
-    (classIdentifier.hashCode) +
-    (className.hashCode) +
-    (name.hashCode) +
-    (language.hashCode) +
-    (languages.hashCode) +
-    (mainLanguage.hashCode) +
-    (published.hashCode) +
-    (modified.hashCode) +
-    (ownerId.hashCode) +
-    (sectionId.hashCode) +
-    (mainLocationId.hashCode) +
-    (url.hashCode) +
-    (location.hashCode) +
-    (href.hashCode) +
-    (fields.hashCode);
+      // ignore: unnecessary_parenthesis
+      (id.hashCode) +
+      (remoteId.hashCode) +
+      (classIdentifier.hashCode) +
+      (className.hashCode) +
+      (name.hashCode) +
+      (language.hashCode) +
+      (languages.hashCode) +
+      (mainLanguage.hashCode) +
+      (published.hashCode) +
+      (modified.hashCode) +
+      (ownerId.hashCode) +
+      (sectionId.hashCode) +
+      (mainLocationId.hashCode) +
+      (url.hashCode) +
+      (location.hashCode) +
+      (href.hashCode) +
+      (fields.hashCode);
 
   @override
-  String toString() => 'Content[id=$id, remoteId=$remoteId, classIdentifier=$classIdentifier, className=$className, name=$name, language=$language, languages=$languages, mainLanguage=$mainLanguage, published=$published, modified=$modified, ownerId=$ownerId, sectionId=$sectionId, mainLocationId=$mainLocationId, url=$url, location=$location, href=$href, fields=$fields]';
+  String toString() =>
+      'Content[id=$id, remoteId=$remoteId, classIdentifier=$classIdentifier, className=$className, name=$name, language=$language, languages=$languages, mainLanguage=$mainLanguage, published=$published, modified=$modified, ownerId=$ownerId, sectionId=$sectionId, mainLocationId=$mainLocationId, url=$url, location=$location, href=$href, fields=$fields]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = this.id;
-      json[r'remoteId'] = this.remoteId;
-      json[r'classIdentifier'] = this.classIdentifier;
-      json[r'className'] = this.className;
-      json[r'name'] = this.name;
-      json[r'language'] = this.language;
-      json[r'languages'] = this.languages;
-      json[r'mainLanguage'] = this.mainLanguage;
-      json[r'published'] = this.published.toUtc().toIso8601String();
-      json[r'modified'] = this.modified.toUtc().toIso8601String();
-      json[r'ownerId'] = this.ownerId;
-      json[r'sectionId'] = this.sectionId;
-      json[r'mainLocationId'] = this.mainLocationId;
-      json[r'url'] = this.url;
-      json[r'location'] = this.location;
-      json[r'href'] = this.href;
-      json[r'fields'] = this.fields;
+    json[r'id'] = this.id;
+    json[r'remoteId'] = this.remoteId;
+    json[r'classIdentifier'] = this.classIdentifier;
+    json[r'className'] = this.className;
+    json[r'name'] = this.name;
+    json[r'language'] = this.language;
+    json[r'languages'] = this.languages;
+    json[r'mainLanguage'] = this.mainLanguage;
+    json[r'published'] = this.published.toUtc().toIso8601String();
+    json[r'modified'] = this.modified.toUtc().toIso8601String();
+    json[r'ownerId'] = this.ownerId;
+    json[r'sectionId'] = this.sectionId;
+    json[r'mainLocationId'] = this.mainLocationId;
+    json[r'url'] = this.url;
+    json[r'location'] = this.location;
+    json[r'href'] = this.href;
+    json[r'fields'] = this.fields;
     return json;
   }
 
@@ -149,8 +152,10 @@ class Content {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Content[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Content[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Content[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Content[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -163,7 +168,9 @@ class Content {
         name: mapValueOfType<String>(json, r'name')!,
         language: mapValueOfType<String>(json, r'language')!,
         languages: json[r'languages'] is Iterable
-            ? (json[r'languages'] as Iterable).cast<String>().toList(growable: false)
+            ? (json[r'languages'] as Iterable)
+                .cast<String>()
+                .toList(growable: false)
             : const [],
         mainLanguage: mapValueOfType<String>(json, r'mainLanguage')!,
         published: mapDateTime(json, r'published', r'')!,
@@ -180,7 +187,10 @@ class Content {
     return null;
   }
 
-  static List<Content> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Content> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Content>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -208,13 +218,19 @@ class Content {
   }
 
   // maps a json object with a list of Content-objects as value to a dart map
-  static Map<String, List<Content>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Content>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Content>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Content.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Content.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -241,4 +257,3 @@ class Content {
     'fields',
   };
 }
-

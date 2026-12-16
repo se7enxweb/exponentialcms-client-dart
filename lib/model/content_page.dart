@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class ContentPage {
   /// Returns a new [ContentPage] instance.
@@ -35,39 +35,42 @@ class ContentPage {
   PageLinks links;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is ContentPage &&
-    _deepEquality.equals(other.items, items) &&
-    other.total == total &&
-    other.limit == limit &&
-    other.offset == offset &&
-    other.nextCursor == nextCursor &&
-    other.links == links;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContentPage &&
+          _deepEquality.equals(other.items, items) &&
+          other.total == total &&
+          other.limit == limit &&
+          other.offset == offset &&
+          other.nextCursor == nextCursor &&
+          other.links == links;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (items.hashCode) +
-    (total.hashCode) +
-    (limit.hashCode) +
-    (offset.hashCode) +
-    (nextCursor == null ? 0 : nextCursor!.hashCode) +
-    (links.hashCode);
+      // ignore: unnecessary_parenthesis
+      (items.hashCode) +
+      (total.hashCode) +
+      (limit.hashCode) +
+      (offset.hashCode) +
+      (nextCursor == null ? 0 : nextCursor!.hashCode) +
+      (links.hashCode);
 
   @override
-  String toString() => 'ContentPage[items=$items, total=$total, limit=$limit, offset=$offset, nextCursor=$nextCursor, links=$links]';
+  String toString() =>
+      'ContentPage[items=$items, total=$total, limit=$limit, offset=$offset, nextCursor=$nextCursor, links=$links]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'items'] = this.items;
-      json[r'total'] = this.total;
-      json[r'limit'] = this.limit;
-      json[r'offset'] = this.offset;
+    json[r'items'] = this.items;
+    json[r'total'] = this.total;
+    json[r'limit'] = this.limit;
+    json[r'offset'] = this.offset;
     if (this.nextCursor != null) {
       json[r'nextCursor'] = this.nextCursor;
     } else {
       json[r'nextCursor'] = null;
     }
-      json[r'links'] = this.links;
+    json[r'links'] = this.links;
     return json;
   }
 
@@ -83,8 +86,10 @@ class ContentPage {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "ContentPage[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "ContentPage[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "ContentPage[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "ContentPage[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -101,7 +106,10 @@ class ContentPage {
     return null;
   }
 
-  static List<ContentPage> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<ContentPage> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <ContentPage>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -129,13 +137,19 @@ class ContentPage {
   }
 
   // maps a json object with a list of ContentPage-objects as value to a dart map
-  static Map<String, List<ContentPage>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<ContentPage>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<ContentPage>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = ContentPage.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = ContentPage.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -151,4 +165,3 @@ class ContentPage {
     'links',
   };
 }
-

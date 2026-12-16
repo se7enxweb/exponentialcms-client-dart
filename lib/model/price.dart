@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Price {
   /// Returns a new [Price] instance.
@@ -44,30 +44,33 @@ class Price {
   num? discountExVat;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Price &&
-    other.price == price &&
-    other.incVat == incVat &&
-    other.exVat == exVat &&
-    other.vatPercent == vatPercent &&
-    other.hasDiscount == hasDiscount &&
-    other.discountPercent == discountPercent &&
-    other.discountIncVat == discountIncVat &&
-    other.discountExVat == discountExVat;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Price &&
+          other.price == price &&
+          other.incVat == incVat &&
+          other.exVat == exVat &&
+          other.vatPercent == vatPercent &&
+          other.hasDiscount == hasDiscount &&
+          other.discountPercent == discountPercent &&
+          other.discountIncVat == discountIncVat &&
+          other.discountExVat == discountExVat;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (price == null ? 0 : price!.hashCode) +
-    (incVat == null ? 0 : incVat!.hashCode) +
-    (exVat == null ? 0 : exVat!.hashCode) +
-    (vatPercent == null ? 0 : vatPercent!.hashCode) +
-    (hasDiscount == null ? 0 : hasDiscount!.hashCode) +
-    (discountPercent == null ? 0 : discountPercent!.hashCode) +
-    (discountIncVat == null ? 0 : discountIncVat!.hashCode) +
-    (discountExVat == null ? 0 : discountExVat!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (price == null ? 0 : price!.hashCode) +
+      (incVat == null ? 0 : incVat!.hashCode) +
+      (exVat == null ? 0 : exVat!.hashCode) +
+      (vatPercent == null ? 0 : vatPercent!.hashCode) +
+      (hasDiscount == null ? 0 : hasDiscount!.hashCode) +
+      (discountPercent == null ? 0 : discountPercent!.hashCode) +
+      (discountIncVat == null ? 0 : discountIncVat!.hashCode) +
+      (discountExVat == null ? 0 : discountExVat!.hashCode);
 
   @override
-  String toString() => 'Price[price=$price, incVat=$incVat, exVat=$exVat, vatPercent=$vatPercent, hasDiscount=$hasDiscount, discountPercent=$discountPercent, discountIncVat=$discountIncVat, discountExVat=$discountExVat]';
+  String toString() =>
+      'Price[price=$price, incVat=$incVat, exVat=$exVat, vatPercent=$vatPercent, hasDiscount=$hasDiscount, discountPercent=$discountPercent, discountIncVat=$discountIncVat, discountExVat=$discountExVat]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -126,22 +129,19 @@ class Price {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Price[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Price[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Price[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Price[$key]" has a null value in JSON.');
         });
         return true;
       }());
 
       return Price(
-        price: json[r'price'] == null
-            ? null
-            : num.parse('${json[r'price']}'),
-        incVat: json[r'incVat'] == null
-            ? null
-            : num.parse('${json[r'incVat']}'),
-        exVat: json[r'exVat'] == null
-            ? null
-            : num.parse('${json[r'exVat']}'),
+        price: json[r'price'] == null ? null : num.parse('${json[r'price']}'),
+        incVat:
+            json[r'incVat'] == null ? null : num.parse('${json[r'incVat']}'),
+        exVat: json[r'exVat'] == null ? null : num.parse('${json[r'exVat']}'),
         vatPercent: json[r'vatPercent'] == null
             ? null
             : num.parse('${json[r'vatPercent']}'),
@@ -160,7 +160,10 @@ class Price {
     return null;
   }
 
-  static List<Price> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Price> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Price>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -188,13 +191,19 @@ class Price {
   }
 
   // maps a json object with a list of Price-objects as value to a dart map
-  static Map<String, List<Price>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Price>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Price>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Price.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Price.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -212,4 +221,3 @@ class Price {
     'discountExVat',
   };
 }
-

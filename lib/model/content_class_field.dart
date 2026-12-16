@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class ContentClassField {
   /// Returns a new [ContentClassField] instance.
@@ -40,45 +40,48 @@ class ContentClassField {
   List<SelectionOption> options;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is ContentClassField &&
-    other.identifier == identifier &&
-    other.name == name &&
-    other.description == description &&
-    other.datatype == datatype &&
-    other.required_ == required_ &&
-    other.translatable == translatable &&
-    other.searchable == searchable &&
-    _deepEquality.equals(other.options, options);
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContentClassField &&
+          other.identifier == identifier &&
+          other.name == name &&
+          other.description == description &&
+          other.datatype == datatype &&
+          other.required_ == required_ &&
+          other.translatable == translatable &&
+          other.searchable == searchable &&
+          _deepEquality.equals(other.options, options);
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (identifier.hashCode) +
-    (name.hashCode) +
-    (description == null ? 0 : description!.hashCode) +
-    (datatype.hashCode) +
-    (required_.hashCode) +
-    (translatable.hashCode) +
-    (searchable.hashCode) +
-    (options.hashCode);
+      // ignore: unnecessary_parenthesis
+      (identifier.hashCode) +
+      (name.hashCode) +
+      (description == null ? 0 : description!.hashCode) +
+      (datatype.hashCode) +
+      (required_.hashCode) +
+      (translatable.hashCode) +
+      (searchable.hashCode) +
+      (options.hashCode);
 
   @override
-  String toString() => 'ContentClassField[identifier=$identifier, name=$name, description=$description, datatype=$datatype, required_=$required_, translatable=$translatable, searchable=$searchable, options=$options]';
+  String toString() =>
+      'ContentClassField[identifier=$identifier, name=$name, description=$description, datatype=$datatype, required_=$required_, translatable=$translatable, searchable=$searchable, options=$options]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'identifier'] = this.identifier;
-      json[r'name'] = this.name;
+    json[r'identifier'] = this.identifier;
+    json[r'name'] = this.name;
     if (this.description != null) {
       json[r'description'] = this.description;
     } else {
       json[r'description'] = null;
     }
-      json[r'datatype'] = this.datatype;
-      json[r'required'] = this.required_;
-      json[r'translatable'] = this.translatable;
-      json[r'searchable'] = this.searchable;
-      json[r'options'] = this.options;
+    json[r'datatype'] = this.datatype;
+    json[r'required'] = this.required_;
+    json[r'translatable'] = this.translatable;
+    json[r'searchable'] = this.searchable;
+    json[r'options'] = this.options;
     return json;
   }
 
@@ -94,8 +97,10 @@ class ContentClassField {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "ContentClassField[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "ContentClassField[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "ContentClassField[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "ContentClassField[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -114,7 +119,10 @@ class ContentClassField {
     return null;
   }
 
-  static List<ContentClassField> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<ContentClassField> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <ContentClassField>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -142,13 +150,19 @@ class ContentClassField {
   }
 
   // maps a json object with a list of ContentClassField-objects as value to a dart map
-  static Map<String, List<ContentClassField>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<ContentClassField>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<ContentClassField>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = ContentClassField.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = ContentClassField.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -164,4 +178,3 @@ class ContentClassField {
     'searchable',
   };
 }
-

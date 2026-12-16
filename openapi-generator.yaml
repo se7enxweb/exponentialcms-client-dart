@@ -1,5 +1,5 @@
 pubName: exponentialcms_client
-pubVersion: 0.0.1
+pubVersion: 0.0.2
 pubDescription: The Exponential CMS content REST API client, generated from the kernel contract (OpenAPI 3.1).
 pubAuthor: Exponential Foundation and 7x
 pubHomepage: https://github.com/se7enxweb/exponentialcms-client-dart

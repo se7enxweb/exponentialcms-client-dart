@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Rating {
   /// Returns a new [Rating] instance.
@@ -22,15 +22,14 @@ class Rating {
   int count;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Rating &&
-    other.average == average &&
-    other.count == count;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Rating && other.average == average && other.count == count;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (average == null ? 0 : average!.hashCode) +
-    (count.hashCode);
+      // ignore: unnecessary_parenthesis
+      (average == null ? 0 : average!.hashCode) + (count.hashCode);
 
   @override
   String toString() => 'Rating[average=$average, count=$count]';
@@ -42,7 +41,7 @@ class Rating {
     } else {
       json[r'average'] = null;
     }
-      json[r'count'] = this.count;
+    json[r'count'] = this.count;
     return json;
   }
 
@@ -58,23 +57,27 @@ class Rating {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Rating[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Rating[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Rating[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Rating[$key]" has a null value in JSON.');
         });
         return true;
       }());
 
       return Rating(
-        average: json[r'average'] == null
-            ? null
-            : num.parse('${json[r'average']}'),
+        average:
+            json[r'average'] == null ? null : num.parse('${json[r'average']}'),
         count: mapValueOfType<int>(json, r'count')!,
       );
     }
     return null;
   }
 
-  static List<Rating> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Rating> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Rating>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -102,13 +105,19 @@ class Rating {
   }
 
   // maps a json object with a list of Rating-objects as value to a dart map
-  static Map<String, List<Rating>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Rating>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Rating>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Rating.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Rating.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -120,4 +129,3 @@ class Rating {
     'count',
   };
 }
-

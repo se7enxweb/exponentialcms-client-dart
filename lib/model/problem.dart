@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Problem {
   /// Returns a new [Problem] instance.
@@ -34,38 +34,41 @@ class Problem {
   String? requestId;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Problem &&
-    other.type == type &&
-    other.title == title &&
-    other.status == status &&
-    other.detail == detail &&
-    other.code == code &&
-    other.requestId == requestId;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Problem &&
+          other.type == type &&
+          other.title == title &&
+          other.status == status &&
+          other.detail == detail &&
+          other.code == code &&
+          other.requestId == requestId;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (type.hashCode) +
-    (title.hashCode) +
-    (status.hashCode) +
-    (detail == null ? 0 : detail!.hashCode) +
-    (code.hashCode) +
-    (requestId == null ? 0 : requestId!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (type.hashCode) +
+      (title.hashCode) +
+      (status.hashCode) +
+      (detail == null ? 0 : detail!.hashCode) +
+      (code.hashCode) +
+      (requestId == null ? 0 : requestId!.hashCode);
 
   @override
-  String toString() => 'Problem[type=$type, title=$title, status=$status, detail=$detail, code=$code, requestId=$requestId]';
+  String toString() =>
+      'Problem[type=$type, title=$title, status=$status, detail=$detail, code=$code, requestId=$requestId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = this.type;
-      json[r'title'] = this.title;
-      json[r'status'] = this.status;
+    json[r'type'] = this.type;
+    json[r'title'] = this.title;
+    json[r'status'] = this.status;
     if (this.detail != null) {
       json[r'detail'] = this.detail;
     } else {
       json[r'detail'] = null;
     }
-      json[r'code'] = this.code;
+    json[r'code'] = this.code;
     if (this.requestId != null) {
       json[r'requestId'] = this.requestId;
     } else {
@@ -86,8 +89,10 @@ class Problem {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Problem[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Problem[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Problem[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Problem[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -104,7 +109,10 @@ class Problem {
     return null;
   }
 
-  static List<Problem> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Problem> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Problem>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -132,13 +140,19 @@ class Problem {
   }
 
   // maps a json object with a list of Problem-objects as value to a dart map
-  static Map<String, List<Problem>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Problem>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Problem>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Problem.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Problem.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -152,7 +166,6 @@ class Problem {
     'code',
   };
 }
-
 
 class ProblemCodeEnum {
   /// Instantiate a new enum with the provided [value].
@@ -187,9 +200,13 @@ class ProblemCodeEnum {
     internal,
   ];
 
-  static ProblemCodeEnum? fromJson(dynamic value) => ProblemCodeEnumTypeTransformer().decode(value);
+  static ProblemCodeEnum? fromJson(dynamic value) =>
+      ProblemCodeEnumTypeTransformer().decode(value);
 
-  static List<ProblemCodeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<ProblemCodeEnum> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <ProblemCodeEnum>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -206,7 +223,8 @@ class ProblemCodeEnum {
 /// Transformation class that can [encode] an instance of [ProblemCodeEnum] to String,
 /// and [decode] dynamic data back to [ProblemCodeEnum].
 class ProblemCodeEnumTypeTransformer {
-  factory ProblemCodeEnumTypeTransformer() => _instance ??= const ProblemCodeEnumTypeTransformer._();
+  factory ProblemCodeEnumTypeTransformer() =>
+      _instance ??= const ProblemCodeEnumTypeTransformer._();
 
   const ProblemCodeEnumTypeTransformer._();
 
@@ -223,14 +241,22 @@ class ProblemCodeEnumTypeTransformer {
   ProblemCodeEnum? decode(dynamic data, {bool allowNull = true}) {
     if (data != null) {
       switch (data) {
-        case r'bad_request': return ProblemCodeEnum.badRequest;
-        case r'unauthorized': return ProblemCodeEnum.unauthorized;
-        case r'forbidden': return ProblemCodeEnum.forbidden;
-        case r'not_found': return ProblemCodeEnum.notFound;
-        case r'not_acceptable': return ProblemCodeEnum.notAcceptable;
-        case r'rate_limited': return ProblemCodeEnum.rateLimited;
-        case r'disabled': return ProblemCodeEnum.disabled;
-        case r'internal': return ProblemCodeEnum.internal;
+        case r'bad_request':
+          return ProblemCodeEnum.badRequest;
+        case r'unauthorized':
+          return ProblemCodeEnum.unauthorized;
+        case r'forbidden':
+          return ProblemCodeEnum.forbidden;
+        case r'not_found':
+          return ProblemCodeEnum.notFound;
+        case r'not_acceptable':
+          return ProblemCodeEnum.notAcceptable;
+        case r'rate_limited':
+          return ProblemCodeEnum.rateLimited;
+        case r'disabled':
+          return ProblemCodeEnum.disabled;
+        case r'internal':
+          return ProblemCodeEnum.internal;
         default:
           if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
@@ -243,5 +269,3 @@ class ProblemCodeEnumTypeTransformer {
   /// Singleton [ProblemCodeEnumTypeTransformer] instance.
   static ProblemCodeEnumTypeTransformer? _instance;
 }
-
-

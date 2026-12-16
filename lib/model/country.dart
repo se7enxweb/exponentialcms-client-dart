@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Country {
   /// Returns a new [Country] instance.
@@ -22,22 +22,21 @@ class Country {
   String? name;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Country &&
-    other.code == code &&
-    other.name == name;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Country && other.code == code && other.name == name;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (code.hashCode) +
-    (name == null ? 0 : name!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (code.hashCode) + (name == null ? 0 : name!.hashCode);
 
   @override
   String toString() => 'Country[code=$code, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'code'] = this.code;
+    json[r'code'] = this.code;
     if (this.name != null) {
       json[r'name'] = this.name;
     } else {
@@ -58,8 +57,10 @@ class Country {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Country[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Country[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Country[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Country[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -72,7 +73,10 @@ class Country {
     return null;
   }
 
-  static List<Country> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Country> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Country>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -100,13 +104,19 @@ class Country {
   }
 
   // maps a json object with a list of Country-objects as value to a dart map
-  static Map<String, List<Country>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Country>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Country>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Country.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Country.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -118,4 +128,3 @@ class Country {
     'name',
   };
 }
-

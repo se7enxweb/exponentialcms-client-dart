@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class VersionGraphql {
   /// Returns a new [VersionGraphql] instance.
@@ -28,28 +28,31 @@ class VersionGraphql {
   String? schemaHash;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is VersionGraphql &&
-    other.enabled == enabled &&
-    other.url == url &&
-    other.sdlUrl == sdlUrl &&
-    other.schemaHash == schemaHash;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VersionGraphql &&
+          other.enabled == enabled &&
+          other.url == url &&
+          other.sdlUrl == sdlUrl &&
+          other.schemaHash == schemaHash;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (enabled.hashCode) +
-    (url.hashCode) +
-    (sdlUrl.hashCode) +
-    (schemaHash == null ? 0 : schemaHash!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (enabled.hashCode) +
+      (url.hashCode) +
+      (sdlUrl.hashCode) +
+      (schemaHash == null ? 0 : schemaHash!.hashCode);
 
   @override
-  String toString() => 'VersionGraphql[enabled=$enabled, url=$url, sdlUrl=$sdlUrl, schemaHash=$schemaHash]';
+  String toString() =>
+      'VersionGraphql[enabled=$enabled, url=$url, sdlUrl=$sdlUrl, schemaHash=$schemaHash]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'enabled'] = this.enabled;
-      json[r'url'] = this.url;
-      json[r'sdlUrl'] = this.sdlUrl;
+    json[r'enabled'] = this.enabled;
+    json[r'url'] = this.url;
+    json[r'sdlUrl'] = this.sdlUrl;
     if (this.schemaHash != null) {
       json[r'schemaHash'] = this.schemaHash;
     } else {
@@ -70,8 +73,10 @@ class VersionGraphql {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "VersionGraphql[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "VersionGraphql[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "VersionGraphql[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "VersionGraphql[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -86,7 +91,10 @@ class VersionGraphql {
     return null;
   }
 
-  static List<VersionGraphql> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<VersionGraphql> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <VersionGraphql>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -114,13 +122,19 @@ class VersionGraphql {
   }
 
   // maps a json object with a list of VersionGraphql-objects as value to a dart map
-  static Map<String, List<VersionGraphql>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<VersionGraphql>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<VersionGraphql>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = VersionGraphql.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = VersionGraphql.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -134,4 +148,3 @@ class VersionGraphql {
     'schemaHash',
   };
 }
-

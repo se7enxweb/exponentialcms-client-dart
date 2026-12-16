@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class GeoLocation {
   /// Returns a new [GeoLocation] instance.
@@ -25,20 +25,23 @@ class GeoLocation {
   String? address;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is GeoLocation &&
-    other.latitude == latitude &&
-    other.longitude == longitude &&
-    other.address == address;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GeoLocation &&
+          other.latitude == latitude &&
+          other.longitude == longitude &&
+          other.address == address;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (latitude == null ? 0 : latitude!.hashCode) +
-    (longitude == null ? 0 : longitude!.hashCode) +
-    (address == null ? 0 : address!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (latitude == null ? 0 : latitude!.hashCode) +
+      (longitude == null ? 0 : longitude!.hashCode) +
+      (address == null ? 0 : address!.hashCode);
 
   @override
-  String toString() => 'GeoLocation[latitude=$latitude, longitude=$longitude, address=$address]';
+  String toString() =>
+      'GeoLocation[latitude=$latitude, longitude=$longitude, address=$address]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -72,8 +75,10 @@ class GeoLocation {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "GeoLocation[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "GeoLocation[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "GeoLocation[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "GeoLocation[$key]" has a null value in JSON.');
         });
         return true;
       }());
@@ -91,7 +96,10 @@ class GeoLocation {
     return null;
   }
 
-  static List<GeoLocation> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<GeoLocation> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <GeoLocation>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -119,13 +127,19 @@ class GeoLocation {
   }
 
   // maps a json object with a list of GeoLocation-objects as value to a dart map
-  static Map<String, List<GeoLocation>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<GeoLocation>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<GeoLocation>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = GeoLocation.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = GeoLocation.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -138,4 +152,3 @@ class GeoLocation {
     'address',
   };
 }
-

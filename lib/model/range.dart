@@ -8,7 +8,7 @@
 // ignore_for_file: constant_identifier_names
 // ignore_for_file: lines_longer_than_80_chars
 
-part of openapi.api;
+part of '../api.dart';
 
 class Range {
   /// Returns a new [Range] instance.
@@ -28,22 +28,25 @@ class Range {
   num? step;
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is Range &&
-    other.name == name &&
-    other.start == start &&
-    other.stop == stop &&
-    other.step == step;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Range &&
+          other.name == name &&
+          other.start == start &&
+          other.stop == stop &&
+          other.step == step;
 
   @override
   int get hashCode =>
-    // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name!.hashCode) +
-    (start == null ? 0 : start!.hashCode) +
-    (stop == null ? 0 : stop!.hashCode) +
-    (step == null ? 0 : step!.hashCode);
+      // ignore: unnecessary_parenthesis
+      (name == null ? 0 : name!.hashCode) +
+      (start == null ? 0 : start!.hashCode) +
+      (stop == null ? 0 : stop!.hashCode) +
+      (step == null ? 0 : step!.hashCode);
 
   @override
-  String toString() => 'Range[name=$name, start=$start, stop=$stop, step=$step]';
+  String toString() =>
+      'Range[name=$name, start=$start, stop=$stop, step=$step]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -82,29 +85,28 @@ class Range {
       // Note 2: this code is stripped in release mode!
       assert(() {
         requiredKeys.forEach((key) {
-          assert(json.containsKey(key), 'Required key "Range[$key]" is missing from JSON.');
-          assert(json[key] != null, 'Required key "Range[$key]" has a null value in JSON.');
+          assert(json.containsKey(key),
+              'Required key "Range[$key]" is missing from JSON.');
+          assert(json[key] != null,
+              'Required key "Range[$key]" has a null value in JSON.');
         });
         return true;
       }());
 
       return Range(
         name: mapValueOfType<String>(json, r'name'),
-        start: json[r'start'] == null
-            ? null
-            : num.parse('${json[r'start']}'),
-        stop: json[r'stop'] == null
-            ? null
-            : num.parse('${json[r'stop']}'),
-        step: json[r'step'] == null
-            ? null
-            : num.parse('${json[r'step']}'),
+        start: json[r'start'] == null ? null : num.parse('${json[r'start']}'),
+        stop: json[r'stop'] == null ? null : num.parse('${json[r'stop']}'),
+        step: json[r'step'] == null ? null : num.parse('${json[r'step']}'),
       );
     }
     return null;
   }
 
-  static List<Range> listFromJson(dynamic json, {bool growable = false,}) {
+  static List<Range> listFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final result = <Range>[];
     if (json is List && json.isNotEmpty) {
       for (final row in json) {
@@ -132,13 +134,19 @@ class Range {
   }
 
   // maps a json object with a list of Range-objects as value to a dart map
-  static Map<String, List<Range>> mapListFromJson(dynamic json, {bool growable = false,}) {
+  static Map<String, List<Range>> mapListFromJson(
+    dynamic json, {
+    bool growable = false,
+  }) {
     final map = <String, List<Range>>{};
     if (json is Map && json.isNotEmpty) {
       // ignore: parameter_assignments
       json = json.cast<String, dynamic>();
       for (final entry in json.entries) {
-        map[entry.key] = Range.listFromJson(entry.value, growable: growable,);
+        map[entry.key] = Range.listFromJson(
+          entry.value,
+          growable: growable,
+        );
       }
     }
     return map;
@@ -152,4 +160,3 @@ class Range {
     'step',
   };
 }
-
