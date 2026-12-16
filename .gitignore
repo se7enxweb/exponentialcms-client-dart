@@ -1,3 +1,19 @@
+# See https://dart.dev/guides/libraries/private-files
+
 .dart_tool/
-pubspec.lock
+.packages
 build/
+
+# Except for application packages
+pubspec.lock
+
+doc/api/
+
+# IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Mac
+.DS_Store

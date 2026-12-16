@@ -7,12 +7,13 @@ version: '0.0.1'
 description: 'The Exponential CMS content REST API client, generated from the kernel contract (OpenAPI 3.1).'
 homepage: 'https://github.com/se7enxweb/exponentialcms-client-dart'
 repository: https://github.com/se7enxweb/exponentialcms-client-dart
+issue_tracker: https://github.com/se7enxweb/exponentialcms-client-dart/issues
 environment:
   sdk: '>=2.12.0 <4.0.0'
 dependencies:
   collection: '>=1.17.0 <2.0.0'
   http: '>=0.13.0 <2.0.0'
-  intl: any
+  intl: '>=0.17.0 <1.0.0'
   meta: '>=1.1.8 <2.0.0'
 dev_dependencies:
   test: '>=1.21.6 <1.22.0'

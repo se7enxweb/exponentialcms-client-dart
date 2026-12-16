@@ -1,0 +1,15 @@
+name: Publish to pub.dev
+
+# A tag v<version> publishes the package to pub.dev with GitHub OIDC (automated publishing): no token is stored.
+# pub.dev must have automated publishing switched on for this repository and the tag pattern v{{version}}
+# (pub.dev, the package, Admin, Automated publishing). The first version is uploaded once by hand.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1

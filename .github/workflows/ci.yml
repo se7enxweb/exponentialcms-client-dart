@@ -36,6 +36,6 @@ jobs:
       - run: dart analyze --no-fatal-warnings lib tool
       - name: The client against a stand-in installation
         run: |
-          python3 tests/mock_server.py 8765 &
+          python3 tool/mock_server.py 8765 &
           sleep 1
           dart run tool/smoke.dart

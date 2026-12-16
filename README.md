@@ -16,10 +16,7 @@ In pubspec.yaml:
 
 ```yaml
 dependencies:
-  exponentialcms_client:
-    git:
-      url: https://github.com/se7enxweb/exponentialcms-client-dart.git
-      ref: v0.0.1
+  exponentialcms_client: ^0.0.1
 ```
 
 ```dart
