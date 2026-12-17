@@ -24,9 +24,13 @@ class ClassesApi {
   ///
   /// * [String] identifier (required):
   ///   The class identifier.
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
   Future<Response> getClassWithHttpInfo(
-    String identifier,
-  ) async {
+    String identifier, {
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
     final path =
         r'/classes/{identifier}'.replaceAll('{identifier}', identifier);
@@ -37,6 +41,10 @@ class ClassesApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (ifNoneMatch != null) {
+      headerParams[r'If-None-Match'] = parameterToString(ifNoneMatch);
+    }
 
     const contentTypes = <String>[];
 
@@ -57,11 +65,16 @@ class ClassesApi {
   ///
   /// * [String] identifier (required):
   ///   The class identifier.
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
   Future<ContentClass?> getClass(
-    String identifier,
-  ) async {
+    String identifier, {
+    String? ifNoneMatch,
+  }) async {
     final response = await getClassWithHttpInfo(
       identifier,
+      ifNoneMatch: ifNoneMatch,
     );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -82,7 +95,14 @@ class ClassesApi {
   /// The content classes of the API and their fields.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listClassesWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
+  Future<Response> listClassesWithHttpInfo({
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/classes';
 
@@ -92,6 +112,10 @@ class ClassesApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (ifNoneMatch != null) {
+      headerParams[r'If-None-Match'] = parameterToString(ifNoneMatch);
+    }
 
     const contentTypes = <String>[];
 
@@ -107,8 +131,17 @@ class ClassesApi {
   }
 
   /// The content classes of the API and their fields.
-  Future<ContentClassList?> listClasses() async {
-    final response = await listClassesWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
+  Future<ContentClassList?> listClasses({
+    String? ifNoneMatch,
+  }) async {
+    final response = await listClassesWithHttpInfo(
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

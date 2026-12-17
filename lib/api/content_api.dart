@@ -354,6 +354,9 @@ class ContentApi {
   ///
   /// * [int] depth:
   ///   How deep (default 1: the children).
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
   Future<Response> listChildrenWithHttpInfo(
     int locationId, {
     String? lang,
@@ -365,6 +368,7 @@ class ContentApi {
     String? order,
     String? class_,
     int? depth,
+    String? ifNoneMatch,
   }) async {
     // ignore: prefer_const_declarations
     final path = r'/locations/{locationId}/children'
@@ -403,6 +407,10 @@ class ContentApi {
     }
     if (depth != null) {
       queryParams.addAll(_queryParams('', 'depth', depth));
+    }
+
+    if (ifNoneMatch != null) {
+      headerParams[r'If-None-Match'] = parameterToString(ifNoneMatch);
     }
 
     const contentTypes = <String>[];
@@ -451,6 +459,9 @@ class ContentApi {
   ///
   /// * [int] depth:
   ///   How deep (default 1: the children).
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
   Future<ContentPage?> listChildren(
     int locationId, {
     String? lang,
@@ -462,6 +473,7 @@ class ContentApi {
     String? order,
     String? class_,
     int? depth,
+    String? ifNoneMatch,
   }) async {
     final response = await listChildrenWithHttpInfo(
       locationId,
@@ -474,6 +486,7 @@ class ContentApi {
       order: order,
       class_: class_,
       depth: depth,
+      ifNoneMatch: ifNoneMatch,
     );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -493,12 +506,17 @@ class ContentApi {
 
   /// The content at a URL alias of the site (/about/company).
   ///
+  /// Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
+  ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
-  /// * [String] path (required):
+  /// * [String] urlAlias:
   ///   The URL alias; / is the root of the siteaccess.
+  ///
+  /// * [String] urlPath:
+  ///   Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.
   ///
   /// * [String] lang:
   ///   The translation to read (eng-GB); default: the siteaccess languages in order.
@@ -508,8 +526,9 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Response> resolvePathWithHttpInfo(
-    String path, {
+  Future<Response> resolvePathWithHttpInfo({
+    String? urlAlias,
+    String? urlPath,
     String? lang,
     String? imageAliases,
     String? ifNoneMatch,
@@ -524,7 +543,12 @@ class ContentApi {
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    queryParams.addAll(_queryParams('', 'path', path));
+    if (urlAlias != null) {
+      queryParams.addAll(_queryParams('', 'urlAlias', urlAlias));
+    }
+    if (urlPath != null) {
+      queryParams.addAll(_queryParams('', 'path', urlPath));
+    }
     if (lang != null) {
       queryParams.addAll(_queryParams('', 'lang', lang));
     }
@@ -551,10 +575,15 @@ class ContentApi {
 
   /// The content at a URL alias of the site (/about/company).
   ///
+  /// Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
+  ///
   /// Parameters:
   ///
-  /// * [String] path (required):
+  /// * [String] urlAlias:
   ///   The URL alias; / is the root of the siteaccess.
+  ///
+  /// * [String] urlPath:
+  ///   Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.
   ///
   /// * [String] lang:
   ///   The translation to read (eng-GB); default: the siteaccess languages in order.
@@ -564,14 +593,16 @@ class ContentApi {
   ///
   /// * [String] ifNoneMatch:
   ///   The ETag of an answer the client has: 304 when it is still current.
-  Future<Content?> resolvePath(
-    String path, {
+  Future<Content?> resolvePath({
+    String? urlAlias,
+    String? urlPath,
     String? lang,
     String? imageAliases,
     String? ifNoneMatch,
   }) async {
     final response = await resolvePathWithHttpInfo(
-      path,
+      urlAlias: urlAlias,
+      urlPath: urlPath,
       lang: lang,
       imageAliases: imageAliases,
       ifNoneMatch: ifNoneMatch,
@@ -621,6 +652,9 @@ class ContentApi {
   ///
   /// * [String] cursor:
   ///   The nextCursor of the page before (instead of offset).
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
   Future<Response> searchWithHttpInfo(
     String q, {
     String? class_,
@@ -630,6 +664,7 @@ class ContentApi {
     int? limit,
     int? offset,
     String? cursor,
+    String? ifNoneMatch,
   }) async {
     // ignore: prefer_const_declarations
     final path = r'/search';
@@ -663,6 +698,10 @@ class ContentApi {
     }
     if (cursor != null) {
       queryParams.addAll(_queryParams('', 'cursor', cursor));
+    }
+
+    if (ifNoneMatch != null) {
+      headerParams[r'If-None-Match'] = parameterToString(ifNoneMatch);
     }
 
     const contentTypes = <String>[];
@@ -705,6 +744,9 @@ class ContentApi {
   ///
   /// * [String] cursor:
   ///   The nextCursor of the page before (instead of offset).
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
   Future<ContentPage?> search(
     String q, {
     String? class_,
@@ -714,6 +756,7 @@ class ContentApi {
     int? limit,
     int? offset,
     String? cursor,
+    String? ifNoneMatch,
   }) async {
     final response = await searchWithHttpInfo(
       q,
@@ -724,6 +767,7 @@ class ContentApi {
       limit: limit,
       offset: offset,
       cursor: cursor,
+      ifNoneMatch: ifNoneMatch,
     );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));

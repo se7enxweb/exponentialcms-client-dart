@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **getClass**
-> ContentClass getClass(identifier)
+> ContentClass getClass(identifier, ifNoneMatch)
 
 One content class.
 
@@ -30,9 +30,10 @@ import 'package:exponentialcms_client/api.dart';
 
 final api_instance = ClassesApi();
 final identifier = identifier_example; // String | The class identifier.
+final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.getClass(identifier);
+    final result = api_instance.getClass(identifier, ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ClassesApi->getClass: $e\n');
@@ -44,6 +45,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **identifier** | **String**| The class identifier. | 
+ **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
@@ -61,7 +63,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listClasses**
-> ContentClassList listClasses()
+> ContentClassList listClasses(ifNoneMatch)
 
 The content classes of the API and their fields.
 
@@ -76,9 +78,10 @@ import 'package:exponentialcms_client/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ClassesApi();
+final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.listClasses();
+    final result = api_instance.listClasses(ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ClassesApi->listClasses: $e\n');
@@ -86,7 +89,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 

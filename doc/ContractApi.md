@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **getOpenApiDocument**
-> Object getOpenApiDocument()
+> Object getOpenApiDocument(ifNoneMatch)
 
 This document (also at /api/openapi.json).
 
@@ -29,9 +29,10 @@ import 'package:exponentialcms_client/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ContractApi();
+final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.getOpenApiDocument();
+    final result = api_instance.getOpenApiDocument(ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ContractApi->getOpenApiDocument: $e\n');
@@ -39,7 +40,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
@@ -57,7 +61,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getVersion**
-> Version getVersion()
+> Version getVersion(ifNoneMatch)
 
 The API version, the kernel version and the schema hashes.
 
@@ -72,9 +76,10 @@ import 'package:exponentialcms_client/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ContractApi();
+final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.getVersion();
+    final result = api_instance.getVersion(ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ContractApi->getVersion: $e\n');
@@ -82,7 +87,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 

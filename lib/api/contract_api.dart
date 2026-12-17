@@ -19,7 +19,14 @@ class ContractApi {
   /// This document (also at /api/openapi.json).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getOpenApiDocumentWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
+  Future<Response> getOpenApiDocumentWithHttpInfo({
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/openapi.json';
 
@@ -29,6 +36,10 @@ class ContractApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (ifNoneMatch != null) {
+      headerParams[r'If-None-Match'] = parameterToString(ifNoneMatch);
+    }
 
     const contentTypes = <String>[];
 
@@ -44,8 +55,17 @@ class ContractApi {
   }
 
   /// This document (also at /api/openapi.json).
-  Future<Object?> getOpenApiDocument() async {
-    final response = await getOpenApiDocumentWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
+  Future<Object?> getOpenApiDocument({
+    String? ifNoneMatch,
+  }) async {
+    final response = await getOpenApiDocumentWithHttpInfo(
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -65,7 +85,14 @@ class ContractApi {
   /// The API version, the kernel version and the schema hashes.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getVersionWithHttpInfo() async {
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
+  Future<Response> getVersionWithHttpInfo({
+    String? ifNoneMatch,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/version';
 
@@ -75,6 +102,10 @@ class ContractApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (ifNoneMatch != null) {
+      headerParams[r'If-None-Match'] = parameterToString(ifNoneMatch);
+    }
 
     const contentTypes = <String>[];
 
@@ -90,8 +121,17 @@ class ContractApi {
   }
 
   /// The API version, the kernel version and the schema hashes.
-  Future<Version?> getVersion() async {
-    final response = await getVersionWithHttpInfo();
+  ///
+  /// Parameters:
+  ///
+  /// * [String] ifNoneMatch:
+  ///   The ETag of an answer the client has: 304 when it is still current.
+  Future<Version?> getVersion({
+    String? ifNoneMatch,
+  }) async {
+    final response = await getVersionWithHttpInfo(
+      ifNoneMatch: ifNoneMatch,
+    );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
