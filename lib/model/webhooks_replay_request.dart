@@ -17,7 +17,7 @@ class WebhooksReplayRequest {
     this.endpoint,
     this.from,
     this.to,
-    this.result = const WebhooksReplayRequestResultEnum._('gave-up'),
+    this.result,
   });
 
   /// One delivery (X-Exponential-Delivery).
@@ -57,7 +57,7 @@ class WebhooksReplayRequest {
   DateTime? to;
 
   /// Which deliveries of the range, by their last attempt.
-  WebhooksReplayRequestResultEnum result;
+  WebhooksReplayRequestResultEnum? result;
 
   @override
   bool operator ==(Object other) =>
@@ -76,7 +76,7 @@ class WebhooksReplayRequest {
       (endpoint == null ? 0 : endpoint!.hashCode) +
       (from == null ? 0 : from!.hashCode) +
       (to == null ? 0 : to!.hashCode) +
-      (result.hashCode);
+      (result == null ? 0 : result!.hashCode);
 
   @override
   String toString() =>
@@ -104,7 +104,11 @@ class WebhooksReplayRequest {
     } else {
       json[r'to'] = null;
     }
-    json[r'result'] = this.result;
+    if (this.result != null) {
+      json[r'result'] = this.result;
+    } else {
+      json[r'result'] = null;
+    }
     return json;
   }
 
@@ -133,8 +137,7 @@ class WebhooksReplayRequest {
         endpoint: mapValueOfType<String>(json, r'endpoint'),
         from: mapDateTime(json, r'from', r''),
         to: mapDateTime(json, r'to', r''),
-        result: WebhooksReplayRequestResultEnum.fromJson(json[r'result']) ??
-            'gave-up',
+        result: WebhooksReplayRequestResultEnum.fromJson(json[r'result']),
       );
     }
     return null;

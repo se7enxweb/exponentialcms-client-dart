@@ -14,14 +14,14 @@ class ObjectsSectionsAssignRequest {
   /// Returns a new [ObjectsSectionsAssignRequest] instance.
   ObjectsSectionsAssignRequest({
     required this.nodeId,
-    this.scope = const ObjectsSectionsAssignRequestScopeEnum._('subtree'),
+    this.scope,
   });
 
   /// Minimum value: 1
   int nodeId;
 
   /// subtree: everything below; inherited: below, where it has the section of the node; object: the node's object only.
-  ObjectsSectionsAssignRequestScopeEnum scope;
+  ObjectsSectionsAssignRequestScopeEnum? scope;
 
   @override
   bool operator ==(Object other) =>
@@ -33,7 +33,7 @@ class ObjectsSectionsAssignRequest {
   @override
   int get hashCode =>
       // ignore: unnecessary_parenthesis
-      (nodeId.hashCode) + (scope.hashCode);
+      (nodeId.hashCode) + (scope == null ? 0 : scope!.hashCode);
 
   @override
   String toString() =>
@@ -42,7 +42,11 @@ class ObjectsSectionsAssignRequest {
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     json[r'nodeId'] = this.nodeId;
-    json[r'scope'] = this.scope;
+    if (this.scope != null) {
+      json[r'scope'] = this.scope;
+    } else {
+      json[r'scope'] = null;
+    }
     return json;
   }
 
@@ -68,8 +72,7 @@ class ObjectsSectionsAssignRequest {
 
       return ObjectsSectionsAssignRequest(
         nodeId: mapValueOfType<int>(json, r'nodeId')!,
-        scope: ObjectsSectionsAssignRequestScopeEnum.fromJson(json[r'scope']) ??
-            'subtree',
+        scope: ObjectsSectionsAssignRequestScopeEnum.fromJson(json[r'scope']),
       );
     }
     return null;

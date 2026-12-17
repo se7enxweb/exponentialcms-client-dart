@@ -20,7 +20,7 @@ class ViewResolution {
     required this.siteaccess,
     required this.node,
     required this.viewMode,
-    required this.override,
+    required this.overrideRule,
     required this.template,
     required this.viewParameters,
     this.kernelError,
@@ -44,7 +44,7 @@ class ViewResolution {
 
   String viewMode;
 
-  ViewOverride? override;
+  ViewOverride? overrideRule;
 
   ViewTemplate? template;
 
@@ -65,7 +65,7 @@ class ViewResolution {
           other.siteaccess == siteaccess &&
           other.node == node &&
           other.viewMode == viewMode &&
-          other.override == override &&
+          other.overrideRule == overrideRule &&
           other.template == template &&
           other.viewParameters == viewParameters &&
           other.kernelError == kernelError;
@@ -80,14 +80,14 @@ class ViewResolution {
       (siteaccess.hashCode) +
       (node == null ? 0 : node!.hashCode) +
       (viewMode.hashCode) +
-      (override == null ? 0 : override!.hashCode) +
+      (overrideRule == null ? 0 : overrideRule!.hashCode) +
       (template == null ? 0 : template!.hashCode) +
       (viewParameters.hashCode) +
       (kernelError == null ? 0 : kernelError!.hashCode);
 
   @override
   String toString() =>
-      'ViewResolution[path=$path, kind=$kind, status=$status, location=$location, siteaccess=$siteaccess, node=$node, viewMode=$viewMode, override=$override, template=$template, viewParameters=$viewParameters, kernelError=$kernelError]';
+      'ViewResolution[path=$path, kind=$kind, status=$status, location=$location, siteaccess=$siteaccess, node=$node, viewMode=$viewMode, overrideRule=$overrideRule, template=$template, viewParameters=$viewParameters, kernelError=$kernelError]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -106,8 +106,8 @@ class ViewResolution {
       json[r'node'] = null;
     }
     json[r'viewMode'] = this.viewMode;
-    if (this.override != null) {
-      json[r'override'] = this.override;
+    if (this.overrideRule != null) {
+      json[r'override'] = this.overrideRule;
     } else {
       json[r'override'] = null;
     }
@@ -153,7 +153,7 @@ class ViewResolution {
         siteaccess: mapValueOfType<String>(json, r'siteaccess')!,
         node: ViewNode.fromJson(json[r'node']),
         viewMode: mapValueOfType<String>(json, r'viewMode')!,
-        override: ViewOverride.fromJson(json[r'override']),
+        overrideRule: ViewOverride.fromJson(json[r'override']),
         template: ViewTemplate.fromJson(json[r'template']),
         viewParameters: mapValueOfType<Object>(json, r'viewParameters')!,
         kernelError: mapValueOfType<int>(json, r'kernelError'),

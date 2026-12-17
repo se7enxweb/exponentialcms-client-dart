@@ -15,7 +15,7 @@ class EditorialField {
   EditorialField({
     required this.identifier,
     this.value,
-    this.format = const EditorialFieldFormatEnum._('RAW'),
+    this.format,
   });
 
   /// The attribute identifier.
@@ -25,7 +25,7 @@ class EditorialField {
   String? value;
 
   /// Rich text only: TEXT or HTML.
-  EditorialFieldFormatEnum format;
+  EditorialFieldFormatEnum? format;
 
   @override
   bool operator ==(Object other) =>
@@ -40,7 +40,7 @@ class EditorialField {
       // ignore: unnecessary_parenthesis
       (identifier.hashCode) +
       (value == null ? 0 : value!.hashCode) +
-      (format.hashCode);
+      (format == null ? 0 : format!.hashCode);
 
   @override
   String toString() =>
@@ -54,7 +54,11 @@ class EditorialField {
     } else {
       json[r'value'] = null;
     }
-    json[r'format'] = this.format;
+    if (this.format != null) {
+      json[r'format'] = this.format;
+    } else {
+      json[r'format'] = null;
+    }
     return json;
   }
 
@@ -81,7 +85,7 @@ class EditorialField {
       return EditorialField(
         identifier: mapValueOfType<String>(json, r'identifier')!,
         value: mapValueOfType<String>(json, r'value'),
-        format: EditorialFieldFormatEnum.fromJson(json[r'format']) ?? 'RAW',
+        format: EditorialFieldFormatEnum.fromJson(json[r'format']),
       );
     }
     return null;
