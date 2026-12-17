@@ -7,8 +7,12 @@ cd "$(dirname "$0")/.."
 CONTRACT=${CONTRACT:-extended}
 case "$CONTRACT" in core|extended) ;; *) echo "FAIL CONTRACT=$CONTRACT: use core or extended" >&2; exit 1 ;; esac
 IMAGE=docker.io/openapitools/openapi-generator-cli:v7.17.0
+# a schema of several types ("type": ["string", "integer"]) becomes an empty one-of class that does not compile in
+# Dart: the generator gets those as values of any type (Object)
+mkdir -p build
+python3 scripts/widen-multitype.py "schema/exponential-$CONTRACT.openapi.json" build/contract.json
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
-  -i "/w/schema/exponential-$CONTRACT.openapi.json" -g dart -c /w/openapi-generator.yaml -o /w/.
+  -i /w/build/contract.json -g dart -c /w/openapi-generator.yaml -o /w/.
 # pub.dev refuses open constraints: pin the one the generator leaves open (intl)
 sed -i "s/^  intl: any\$/  intl: \x27>=0.17.0 <1.0.0\x27/" pubspec.yaml
 # pub.dev: the issue tracker, and the analyzer findings of the generated client (not ours to edit) left out of its score
