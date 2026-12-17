@@ -7,10 +7,10 @@ cd "$(dirname "$0")/.."
 CONTRACT=${CONTRACT:-extended}
 case "$CONTRACT" in core|extended) ;; *) echo "FAIL CONTRACT=$CONTRACT: use core or extended" >&2; exit 1 ;; esac
 IMAGE=docker.io/openapitools/openapi-generator-cli:v7.17.0
-# a schema of several types ("type": ["string", "integer"]) becomes an empty one-of class that does not compile in
-# Dart: the generator gets those as values of any type (Object)
+# the generator reads a copy of the contract in which the schemas it makes uncompilable Dart of are changed (values of
+# several types become Object, inline enumerations lose their default): scripts/prepare-contract.py
 mkdir -p build
-python3 scripts/widen-multitype.py "schema/exponential-$CONTRACT.openapi.json" build/contract.json
+python3 scripts/prepare-contract.py "schema/exponential-$CONTRACT.openapi.json" build/contract.json
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
   -i /w/build/contract.json -g dart -c /w/openapi-generator.yaml -o /w/.
 # pub.dev refuses open constraints: pin the one the generator leaves open (intl)

@@ -8,3 +8,6 @@ pubRepository: https://github.com/se7enxweb/exponentialcms-client-dart
 # variable of the generated method body, so it is called urlPath in Dart
 parameterNameMappings:
   path: urlPath
+# the property "override" of ViewResolution would shadow the @override annotation of the generated class
+nameMappings:
+  override: overrideRule

@@ -12,9 +12,10 @@
   `urlPath` (`parameterNameMappings` in openapi-generator.yaml).
 - Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and eztags
   fields carry `<field>_tags`.
-- Updated: Values of several types (the view parameters of `ViewResolution`, the value of `SitesSetting`) are `Object`:
-  `scripts/widen-multitype.py` widens those schemas before generation, because OpenAPI Generator makes classes of them
-  that do not compile in Dart.
+- Updated: Values of several types (the view parameters of `ViewResolution`, the value of `SitesSetting`) are `Object`,
+  and inline enumerations with a default (`EditorialField.format` and two request bodies) have no client-side default:
+  `scripts/prepare-contract.py` changes those schemas in the copy the generator reads, because OpenAPI Generator makes
+  code of them that does not compile in Dart. The property `override` of `ViewResolution` is `overrideRule` in Dart.
 
 ## 0.0.2
 
