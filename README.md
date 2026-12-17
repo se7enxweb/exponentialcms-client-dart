@@ -4,9 +4,9 @@
 [![CI](https://github.com/se7enxweb/exponentialcms-client-dart/actions/workflows/ci.yml/badge.svg)](https://github.com/se7enxweb/exponentialcms-client-dart/actions/workflows/ci.yml)
 
 The Dart client of the [Exponential](https://github.com/se7enxweb/exponential) content REST API
-(`/api/content/v1`), generated from the kernel's headless contract: the OpenAPI 3.1 document every installation serves
-at `/api/openapi.json` and the kernel keeps as `share/api/exponential-core.openapi.json` (copied to `schema/`, with
-its source commit and schema hash in `schema/SOURCE.json`).
+(`/api/content/v1`), generated from the kernel's extended headless contract: the OpenAPI 3.1 document of every kernel feature set, which
+the kernel keeps as `share/api/exponential-extended.openapi.json` (copied to `schema/`, with its source commit and
+schema hash in `schema/SOURCE.json`). `CONTRACT=core scripts/sync-contract.sh` takes the core document instead.
 
 Nothing here is written by hand except the scripts, the tests and this page: `scripts/generate.sh` runs
 [OpenAPI Generator](https://openapi-generator.tech) with the settings in `openapi-generator.yaml`, and CI fails when
@@ -47,9 +47,9 @@ Every answer carries the server's schema hash (`X-Exponential-Schema`); compare 
 
 ## Your own classes
 
-This client covers the kernel's core contract: the operations and value types every installation has. For your
-site's own content classes, generate from its document: `scripts/generate.sh` with
-`schema/exponential-core.openapi.json` replaced by `https://www.example.com/api/openapi.json`.
+This client covers the kernel's extended contract: the operations and value types of every kernel feature set. For
+your site's own content classes, generate from its document: `scripts/generate.sh` with
+`schema/exponential-extended.openapi.json` replaced by `https://www.example.com/api/openapi.json`.
 
 ## Other clients
 

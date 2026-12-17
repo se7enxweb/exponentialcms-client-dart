@@ -1,6 +1,10 @@
 pubName: exponentialcms_client
-pubVersion: 0.0.2
+pubVersion: 0.0.3
 pubDescription: The Exponential CMS content REST API client, generated from the kernel contract (OpenAPI 3.1).
 pubAuthor: Exponential Foundation and 7x
 pubHomepage: https://github.com/se7enxweb/exponentialcms-client-dart
 pubRepository: https://github.com/se7enxweb/exponentialcms-client-dart
+# GET /resolve has a query parameter "path" (deprecated, next to urlAlias); generated as is it shadows the path
+# variable of the generated method body, so it is called urlPath in Dart
+parameterNameMappings:
+  path: urlPath
