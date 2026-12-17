@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listChildren**
-> ContentPage listChildren(locationId, lang, imageAliases, limit, offset, cursor, sort, order, class_, depth)
+> ContentPage listChildren(locationId, lang, imageAliases, limit, offset, cursor, sort, order, class_, depth, ifNoneMatch)
 
 The content below a location.
 
@@ -202,9 +202,10 @@ final sort = sort_example; // String | What the list is sorted by; default: the 
 final order = order_example; // String | ASC or DESC (with sort).
 final class_ = class__example; // String | Comma separated class identifiers: only these.
 final depth = 56; // int | How deep (default 1: the children).
+final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.listChildren(locationId, lang, imageAliases, limit, offset, cursor, sort, order, class_, depth);
+    final result = api_instance.listChildren(locationId, lang, imageAliases, limit, offset, cursor, sort, order, class_, depth, ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ContentApi->listChildren: $e\n');
@@ -225,6 +226,7 @@ Name | Type | Description  | Notes
  **order** | **String**| ASC or DESC (with sort). | [optional] 
  **class_** | **String**| Comma separated class identifiers: only these. | [optional] 
  **depth** | **int**| How deep (default 1: the children). | [optional] 
+ **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 
@@ -242,9 +244,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resolvePath**
-> Content resolvePath(path, lang, imageAliases, ifNoneMatch)
+> Content resolvePath(urlAlias, urlPath, lang, imageAliases, ifNoneMatch)
 
 The content at a URL alias of the site (/about/company).
+
+Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
 
 ### Example
 ```dart
@@ -257,13 +261,14 @@ import 'package:exponentialcms_client/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ContentApi();
-final path = path_example; // String | The URL alias; / is the root of the siteaccess.
+final urlAlias = urlAlias_example; // String | The URL alias; / is the root of the siteaccess.
+final urlPath = urlPath_example; // String | Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.
 final lang = lang_example; // String | The translation to read (eng-GB); default: the siteaccess languages in order.
 final imageAliases = imageAliases_example; // String | Comma separated image aliases each image field lists (default rest.ini ImageAliases[]).
 final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.resolvePath(path, lang, imageAliases, ifNoneMatch);
+    final result = api_instance.resolvePath(urlAlias, urlPath, lang, imageAliases, ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ContentApi->resolvePath: $e\n');
@@ -274,7 +279,8 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **path** | **String**| The URL alias; / is the root of the siteaccess. | 
+ **urlAlias** | **String**| The URL alias; / is the root of the siteaccess. | [optional] 
+ **urlPath** | **String**| Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. | [optional] 
  **lang** | **String**| The translation to read (eng-GB); default: the siteaccess languages in order. | [optional] 
  **imageAliases** | **String**| Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). | [optional] 
  **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
@@ -295,7 +301,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search**
-> ContentPage search(q, class_, parentLocationId, lang, imageAliases, limit, offset, cursor)
+> ContentPage search(q, class_, parentLocationId, lang, imageAliases, limit, offset, cursor, ifNoneMatch)
 
 Search with the search engine of the site.
 
@@ -318,9 +324,10 @@ final imageAliases = imageAliases_example; // String | Comma separated image ali
 final limit = 56; // int | Items per page (rest.ini DefaultLimit, at most MaxLimit).
 final offset = 56; // int | Items to skip.
 final cursor = cursor_example; // String | The nextCursor of the page before (instead of offset).
+final ifNoneMatch = ifNoneMatch_example; // String | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    final result = api_instance.search(q, class_, parentLocationId, lang, imageAliases, limit, offset, cursor);
+    final result = api_instance.search(q, class_, parentLocationId, lang, imageAliases, limit, offset, cursor, ifNoneMatch);
     print(result);
 } catch (e) {
     print('Exception when calling ContentApi->search: $e\n');
@@ -339,6 +346,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Items per page (rest.ini DefaultLimit, at most MaxLimit). | [optional] 
  **offset** | **int**| Items to skip. | [optional] 
  **cursor** | **String**| The nextCursor of the page before (instead of offset). | [optional] 
+ **ifNoneMatch** | **String**| The ETag of an answer the client has: 304 when it is still current. | [optional] 
 
 ### Return type
 

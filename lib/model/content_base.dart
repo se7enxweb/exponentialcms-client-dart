@@ -29,7 +29,7 @@ class ContentBase {
     required this.url,
     required this.location,
     required this.href,
-    this.fields = const {},
+    required this.fields,
   });
 
   /// The content object id.
@@ -69,7 +69,7 @@ class ContentBase {
   /// This content in the API.
   String href;
 
-  Map<String, Object> fields;
+  Object fields;
 
   @override
   bool operator ==(Object other) =>
@@ -91,7 +91,7 @@ class ContentBase {
           other.url == url &&
           other.location == location &&
           other.href == href &&
-          _deepEquality.equals(other.fields, fields);
+          other.fields == fields;
 
   @override
   int get hashCode =>
@@ -209,7 +209,7 @@ class ContentBase {
         url: mapValueOfType<String>(json, r'url'),
         location: Location.fromJson(json[r'location']),
         href: mapValueOfType<String>(json, r'href')!,
-        fields: mapCastOfType<String, Object>(json, r'fields')!,
+        fields: mapValueOfType<Object>(json, r'fields')!,
       );
     }
     return null;

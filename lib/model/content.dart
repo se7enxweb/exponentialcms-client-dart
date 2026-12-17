@@ -29,7 +29,7 @@ class Content {
     required this.url,
     required this.location,
     required this.href,
-    this.fields = const {},
+    required this.fields,
   });
 
   /// The content object id.
@@ -51,25 +51,25 @@ class Content {
 
   String mainLanguage;
 
-  DateTime published;
+  DateTime? published;
 
-  DateTime modified;
+  DateTime? modified;
 
-  int ownerId;
+  int? ownerId;
 
-  int sectionId;
+  int? sectionId;
 
-  int mainLocationId;
+  int? mainLocationId;
 
   /// The address on the site, in this siteaccess.
-  String url;
+  String? url;
 
-  Location location;
+  Location? location;
 
   /// This content in the API.
   String href;
 
-  Map<String, Object> fields;
+  Object fields;
 
   @override
   bool operator ==(Object other) =>
@@ -91,7 +91,7 @@ class Content {
           other.url == url &&
           other.location == location &&
           other.href == href &&
-          _deepEquality.equals(other.fields, fields);
+          other.fields == fields;
 
   @override
   int get hashCode =>
@@ -104,13 +104,13 @@ class Content {
       (language.hashCode) +
       (languages.hashCode) +
       (mainLanguage.hashCode) +
-      (published.hashCode) +
-      (modified.hashCode) +
-      (ownerId.hashCode) +
-      (sectionId.hashCode) +
-      (mainLocationId.hashCode) +
-      (url.hashCode) +
-      (location.hashCode) +
+      (published == null ? 0 : published!.hashCode) +
+      (modified == null ? 0 : modified!.hashCode) +
+      (ownerId == null ? 0 : ownerId!.hashCode) +
+      (sectionId == null ? 0 : sectionId!.hashCode) +
+      (mainLocationId == null ? 0 : mainLocationId!.hashCode) +
+      (url == null ? 0 : url!.hashCode) +
+      (location == null ? 0 : location!.hashCode) +
       (href.hashCode) +
       (fields.hashCode);
 
@@ -128,13 +128,41 @@ class Content {
     json[r'language'] = this.language;
     json[r'languages'] = this.languages;
     json[r'mainLanguage'] = this.mainLanguage;
-    json[r'published'] = this.published.toUtc().toIso8601String();
-    json[r'modified'] = this.modified.toUtc().toIso8601String();
-    json[r'ownerId'] = this.ownerId;
-    json[r'sectionId'] = this.sectionId;
-    json[r'mainLocationId'] = this.mainLocationId;
-    json[r'url'] = this.url;
-    json[r'location'] = this.location;
+    if (this.published != null) {
+      json[r'published'] = this.published!.toUtc().toIso8601String();
+    } else {
+      json[r'published'] = null;
+    }
+    if (this.modified != null) {
+      json[r'modified'] = this.modified!.toUtc().toIso8601String();
+    } else {
+      json[r'modified'] = null;
+    }
+    if (this.ownerId != null) {
+      json[r'ownerId'] = this.ownerId;
+    } else {
+      json[r'ownerId'] = null;
+    }
+    if (this.sectionId != null) {
+      json[r'sectionId'] = this.sectionId;
+    } else {
+      json[r'sectionId'] = null;
+    }
+    if (this.mainLocationId != null) {
+      json[r'mainLocationId'] = this.mainLocationId;
+    } else {
+      json[r'mainLocationId'] = null;
+    }
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
+    }
+    if (this.location != null) {
+      json[r'location'] = this.location;
+    } else {
+      json[r'location'] = null;
+    }
     json[r'href'] = this.href;
     json[r'fields'] = this.fields;
     return json;
@@ -173,15 +201,15 @@ class Content {
                 .toList(growable: false)
             : const [],
         mainLanguage: mapValueOfType<String>(json, r'mainLanguage')!,
-        published: mapDateTime(json, r'published', r'')!,
-        modified: mapDateTime(json, r'modified', r'')!,
-        ownerId: mapValueOfType<int>(json, r'ownerId')!,
-        sectionId: mapValueOfType<int>(json, r'sectionId')!,
-        mainLocationId: mapValueOfType<int>(json, r'mainLocationId')!,
-        url: mapValueOfType<String>(json, r'url')!,
-        location: Location.fromJson(json[r'location'])!,
+        published: mapDateTime(json, r'published', r''),
+        modified: mapDateTime(json, r'modified', r''),
+        ownerId: mapValueOfType<int>(json, r'ownerId'),
+        sectionId: mapValueOfType<int>(json, r'sectionId'),
+        mainLocationId: mapValueOfType<int>(json, r'mainLocationId'),
+        url: mapValueOfType<String>(json, r'url'),
+        location: Location.fromJson(json[r'location']),
         href: mapValueOfType<String>(json, r'href')!,
-        fields: mapCastOfType<String, Object>(json, r'fields')!,
+        fields: mapValueOfType<Object>(json, r'fields')!,
       );
     }
     return null;
