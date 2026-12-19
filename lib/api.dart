@@ -204,6 +204,8 @@ part 'model/editorial_content_result.dart';
 part 'model/editorial_diff.dart';
 part 'model/editorial_diff_field.dart';
 part 'model/editorial_drafts_create_request.dart';
+part 'model/editorial_drafts_publish_request.dart';
+part 'model/editorial_drafts_update_request.dart';
 part 'model/editorial_editing.dart';
 part 'model/editorial_editing_item.dart';
 part 'model/editorial_field.dart';

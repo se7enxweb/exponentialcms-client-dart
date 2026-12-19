@@ -18,11 +18,13 @@ class AccessResult {
     required this.access,
   });
 
+  /// The module asked for (content).
   String module;
 
+  /// The function asked for (create).
   String function_;
 
-  /// limited: by sections, subtrees, classes or the like, which are not answered.
+  /// yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist.
   AccessResultAccessEnum access;
 
   @override
@@ -136,7 +138,7 @@ class AccessResult {
   };
 }
 
-/// limited: by sections, subtrees, classes or the like, which are not answered.
+/// yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist.
 class AccessResultAccessEnum {
   /// Instantiate a new enum with the provided [value].
   const AccessResultAccessEnum._(this.value);
