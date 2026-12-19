@@ -17,8 +17,10 @@ class AccessCapabilities {
     this.nodes = const [],
   });
 
+  /// The request runs as a signed-in user (false: the anonymous user).
   bool signedIn;
 
+  /// One per distinct node id asked for, in the order of nodeIds.
   List<AccessNode> nodes;
 
   @override
