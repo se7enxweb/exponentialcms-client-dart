@@ -20,6 +20,7 @@ class OperationProblem {
     required this.code,
     this.requestId,
     this.errors = const [],
+    this.currentVersion,
   });
 
   String type;
@@ -37,6 +38,15 @@ class OperationProblem {
   /// With code invalid (and some others): what failed, as sentences or as field and message.
   List<OperationProblemErrorsInner> errors;
 
+  /// With code conflict of a publish with expectedVersion: the version published now.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? currentVersion;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -47,7 +57,8 @@ class OperationProblem {
           other.detail == detail &&
           other.code == code &&
           other.requestId == requestId &&
-          _deepEquality.equals(other.errors, errors);
+          _deepEquality.equals(other.errors, errors) &&
+          other.currentVersion == currentVersion;
 
   @override
   int get hashCode =>
@@ -58,11 +69,12 @@ class OperationProblem {
       (detail == null ? 0 : detail!.hashCode) +
       (code.hashCode) +
       (requestId == null ? 0 : requestId!.hashCode) +
-      (errors.hashCode);
+      (errors.hashCode) +
+      (currentVersion == null ? 0 : currentVersion!.hashCode);
 
   @override
   String toString() =>
-      'OperationProblem[type=$type, title=$title, status=$status, detail=$detail, code=$code, requestId=$requestId, errors=$errors]';
+      'OperationProblem[type=$type, title=$title, status=$status, detail=$detail, code=$code, requestId=$requestId, errors=$errors, currentVersion=$currentVersion]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -81,6 +93,11 @@ class OperationProblem {
       json[r'requestId'] = null;
     }
     json[r'errors'] = this.errors;
+    if (this.currentVersion != null) {
+      json[r'currentVersion'] = this.currentVersion;
+    } else {
+      json[r'currentVersion'] = null;
+    }
     return json;
   }
 
@@ -112,6 +129,7 @@ class OperationProblem {
         code: OperationProblemCodeEnum.fromJson(json[r'code'])!,
         requestId: mapValueOfType<String>(json, r'requestId'),
         errors: OperationProblemErrorsInner.listFromJson(json[r'errors']),
+        currentVersion: mapValueOfType<int>(json, r'currentVersion'),
       );
     }
     return null;

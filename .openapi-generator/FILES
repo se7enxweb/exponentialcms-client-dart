@@ -152,6 +152,8 @@ doc/EditorialContentResult.md
 doc/EditorialDiff.md
 doc/EditorialDiffField.md
 doc/EditorialDraftsCreateRequest.md
+doc/EditorialDraftsPublishRequest.md
+doc/EditorialDraftsUpdateRequest.md
 doc/EditorialEditing.md
 doc/EditorialEditingItem.md
 doc/EditorialField.md
@@ -615,6 +617,8 @@ lib/model/editorial_content_result.dart
 lib/model/editorial_diff.dart
 lib/model/editorial_diff_field.dart
 lib/model/editorial_drafts_create_request.dart
+lib/model/editorial_drafts_publish_request.dart
+lib/model/editorial_drafts_update_request.dart
 lib/model/editorial_editing.dart
 lib/model/editorial_editing_item.dart
 lib/model/editorial_field.dart

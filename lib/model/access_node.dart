@@ -28,36 +28,43 @@ class AccessNode {
     required this.diff,
   });
 
+  /// The node asked for.
   int nodeId;
 
+  /// Read it (content/read with its limitations).
   bool read;
 
+  /// Edit its content (content/edit).
   bool edit;
 
+  /// Remove it (content/remove).
   bool remove;
 
+  /// Hide and reveal it (content/hide).
   bool hide_;
 
-  /// Move it away (where to is checked per target).
+  /// Move it away (content/move; where to is checked per target).
   bool move;
 
+  /// Place its content at one more location.
   bool addLocation;
 
+  /// Remove this location of its content.
   bool removeLocation;
 
-  /// Create something below it.
+  /// Create something below it: true exactly when createClasses is not empty.
   bool create;
 
-  /// The classes the requester may create below it (identifiers).
+  /// The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none.
   List<String> createClasses;
 
-  /// The languages of the content the requester may edit (locales).
+  /// The locales of the translations of its content the requester may edit (eng-GB ...).
   List<String> editLanguages;
 
-  /// The languages the requester may add a translation in.
+  /// The locales the requester may add a translation of its content in.
   List<String> createLanguages;
 
-  /// Compare its versions.
+  /// Compare the versions of its content (content/diff).
   bool diff;
 
   @override

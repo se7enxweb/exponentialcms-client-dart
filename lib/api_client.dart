@@ -503,6 +503,10 @@ class ApiClient {
           return EditorialDiffField.fromJson(value);
         case 'EditorialDraftsCreateRequest':
           return EditorialDraftsCreateRequest.fromJson(value);
+        case 'EditorialDraftsPublishRequest':
+          return EditorialDraftsPublishRequest.fromJson(value);
+        case 'EditorialDraftsUpdateRequest':
+          return EditorialDraftsUpdateRequest.fromJson(value);
         case 'EditorialEditing':
           return EditorialEditing.fromJson(value);
         case 'EditorialEditingItem':

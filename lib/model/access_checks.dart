@@ -16,6 +16,7 @@ class AccessChecks {
     this.items = const [],
   });
 
+  /// One per distinct pair of functions, in its order.
   List<AccessResult> items;
 
   @override

@@ -487,9 +487,13 @@ class EditorialApi {
   ///
   /// * [int] objectId (required):
   ///
+  /// * [String] ifMatch:
+  ///   The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  ///
   /// * [EditorialDraftsCreateRequest] editorialDraftsCreateRequest:
   Future<Response> editorialDraftsCreateWithHttpInfo(
     int objectId, {
+    String? ifMatch,
     EditorialDraftsCreateRequest? editorialDraftsCreateRequest,
   }) async {
     // ignore: prefer_const_declarations
@@ -502,6 +506,10 @@ class EditorialApi {
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
+
+    if (ifMatch != null) {
+      headerParams[r'If-Match'] = parameterToString(ifMatch);
+    }
 
     const contentTypes = <String>['application/json'];
 
@@ -524,13 +532,18 @@ class EditorialApi {
   ///
   /// * [int] objectId (required):
   ///
+  /// * [String] ifMatch:
+  ///   The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  ///
   /// * [EditorialDraftsCreateRequest] editorialDraftsCreateRequest:
   Future<EditorialVersion?> editorialDraftsCreate(
     int objectId, {
+    String? ifMatch,
     EditorialDraftsCreateRequest? editorialDraftsCreateRequest,
   }) async {
     final response = await editorialDraftsCreateWithHttpInfo(
       objectId,
+      ifMatch: ifMatch,
       editorialDraftsCreateRequest: editorialDraftsCreateRequest,
     );
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -723,7 +736,7 @@ class EditorialApi {
 
   /// Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
   ///
-  /// Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+  /// Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -732,23 +745,34 @@ class EditorialApi {
   /// * [int] objectId (required):
   ///
   /// * [int] version (required):
+  ///
+  /// * [String] ifMatch:
+  ///   The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  ///
+  /// * [EditorialDraftsPublishRequest] editorialDraftsPublishRequest:
   Future<Response> editorialDraftsPublishWithHttpInfo(
     int objectId,
-    int version,
-  ) async {
+    int version, {
+    String? ifMatch,
+    EditorialDraftsPublishRequest? editorialDraftsPublishRequest,
+  }) async {
     // ignore: prefer_const_declarations
     final path = r'/editorial/objects/{objectId}/versions/{version}/publish'
         .replaceAll('{objectId}', objectId.toString())
         .replaceAll('{version}', version.toString());
 
     // ignore: prefer_final_locals
-    Object? postBody;
+    Object? postBody = editorialDraftsPublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const contentTypes = <String>[];
+    if (ifMatch != null) {
+      headerParams[r'If-Match'] = parameterToString(ifMatch);
+    }
+
+    const contentTypes = <String>['application/json'];
 
     return apiClient.invokeAPI(
       path,
@@ -763,20 +787,29 @@ class EditorialApi {
 
   /// Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
   ///
-  /// Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+  /// Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
   ///
   /// Parameters:
   ///
   /// * [int] objectId (required):
   ///
   /// * [int] version (required):
+  ///
+  /// * [String] ifMatch:
+  ///   The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  ///
+  /// * [EditorialDraftsPublishRequest] editorialDraftsPublishRequest:
   Future<EditorialScheduleResult?> editorialDraftsPublish(
     int objectId,
-    int version,
-  ) async {
+    int version, {
+    String? ifMatch,
+    EditorialDraftsPublishRequest? editorialDraftsPublishRequest,
+  }) async {
     final response = await editorialDraftsPublishWithHttpInfo(
       objectId,
       version,
+      ifMatch: ifMatch,
+      editorialDraftsPublishRequest: editorialDraftsPublishRequest,
     );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
@@ -790,6 +823,99 @@ class EditorialApi {
         await _decodeBodyBytes(response),
         'EditorialScheduleResult',
       ) as EditorialScheduleResult;
+    }
+    return null;
+  }
+
+  /// Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+  ///
+  /// The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [int] objectId (required):
+  ///
+  /// * [int] version (required):
+  ///
+  /// * [EditorialDraftsUpdateRequest] editorialDraftsUpdateRequest (required):
+  ///
+  /// * [String] ifMatch:
+  ///   The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  Future<Response> editorialDraftsUpdateWithHttpInfo(
+    int objectId,
+    int version,
+    EditorialDraftsUpdateRequest editorialDraftsUpdateRequest, {
+    String? ifMatch,
+  }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/editorial/objects/{objectId}/versions/{version}'
+        .replaceAll('{objectId}', objectId.toString())
+        .replaceAll('{version}', version.toString());
+
+    // ignore: prefer_final_locals
+    Object? postBody = editorialDraftsUpdateRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (ifMatch != null) {
+      headerParams[r'If-Match'] = parameterToString(ifMatch);
+    }
+
+    const contentTypes = <String>['application/json'];
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+  ///
+  /// The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+  ///
+  /// Parameters:
+  ///
+  /// * [int] objectId (required):
+  ///
+  /// * [int] version (required):
+  ///
+  /// * [EditorialDraftsUpdateRequest] editorialDraftsUpdateRequest (required):
+  ///
+  /// * [String] ifMatch:
+  ///   The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  Future<EditorialVersion?> editorialDraftsUpdate(
+    int objectId,
+    int version,
+    EditorialDraftsUpdateRequest editorialDraftsUpdateRequest, {
+    String? ifMatch,
+  }) async {
+    final response = await editorialDraftsUpdateWithHttpInfo(
+      objectId,
+      version,
+      editorialDraftsUpdateRequest,
+      ifMatch: ifMatch,
+    );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty &&
+        response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(
+        await _decodeBodyBytes(response),
+        'EditorialVersion',
+      ) as EditorialVersion;
     }
     return null;
   }

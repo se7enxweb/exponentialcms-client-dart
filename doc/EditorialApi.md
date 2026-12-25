@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**editorialDraftsDiscard**](EditorialApi.md#editorialdraftsdiscard) | **POST** /editorial/objects/{objectId}/versions/{version}/discard | Discards a draft the requester may remove.
 [**editorialDraftsForm**](EditorialApi.md#editorialdraftsform) | **GET** /editorial/objects/{objectId}/versions/{version}/form | What the edit form of a draft of the requester shows (content/edit/edit.tpl): the object, its class, the language, the fields with their datatype and stored value, and the session's form token. The form posts to content/edit.
 [**editorialDraftsPublish**](EditorialApi.md#editorialdraftspublish) | **POST** /editorial/objects/{objectId}/versions/{version}/publish | Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
+[**editorialDraftsUpdate**](EditorialApi.md#editorialdraftsupdate) | **PATCH** /editorial/objects/{objectId}/versions/{version} | Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
 [**editorialEditing**](EditorialApi.md#editorialediting) | **GET** /editorial/objects/{objectId}/editing | Who is editing an object: its drafts changed in the last hour, by version, language and author id.
 [**editorialInbox**](EditorialApi.md#editorialinbox) | **GET** /editorial/inbox | The collaboration inbox of the requester: approvals and other items, newest first.
 [**editorialLocationAdd**](EditorialApi.md#editoriallocationadd) | **POST** /editorial/objects/{objectId}/locations | Places content at one more location (GraphQL addLocation).
@@ -349,7 +350,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **editorialDraftsCreate**
-> EditorialVersion editorialDraftsCreate(objectId, editorialDraftsCreateRequest)
+> EditorialVersion editorialDraftsCreate(objectId, ifMatch, editorialDraftsCreateRequest)
 
 Creates a draft of an object, from the current or a given version, in a language.
 
@@ -367,10 +368,11 @@ import 'package:exponentialcms_client/api.dart';
 
 final api_instance = EditorialApi();
 final objectId = 56; // int | 
+final ifMatch = ifMatch_example; // String | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
 final editorialDraftsCreateRequest = EditorialDraftsCreateRequest(); // EditorialDraftsCreateRequest | 
 
 try {
-    final result = api_instance.editorialDraftsCreate(objectId, editorialDraftsCreateRequest);
+    final result = api_instance.editorialDraftsCreate(objectId, ifMatch, editorialDraftsCreateRequest);
     print(result);
 } catch (e) {
     print('Exception when calling EditorialApi->editorialDraftsCreate: $e\n');
@@ -382,6 +384,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **objectId** | **int**|  | 
+ **ifMatch** | **String**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] 
  **editorialDraftsCreateRequest** | [**EditorialDraftsCreateRequest**](EditorialDraftsCreateRequest.md)|  | [optional] 
 
 ### Return type
@@ -506,11 +509,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **editorialDraftsPublish**
-> EditorialScheduleResult editorialDraftsPublish(objectId, version)
+> EditorialScheduleResult editorialDraftsPublish(objectId, version, ifMatch, editorialDraftsPublishRequest)
 
 Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
 
-Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
 
 ### Example
 ```dart
@@ -525,9 +528,11 @@ import 'package:exponentialcms_client/api.dart';
 final api_instance = EditorialApi();
 final objectId = 56; // int | 
 final version = 56; // int | 
+final ifMatch = ifMatch_example; // String | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+final editorialDraftsPublishRequest = EditorialDraftsPublishRequest(); // EditorialDraftsPublishRequest | 
 
 try {
-    final result = api_instance.editorialDraftsPublish(objectId, version);
+    final result = api_instance.editorialDraftsPublish(objectId, version, ifMatch, editorialDraftsPublishRequest);
     print(result);
 } catch (e) {
     print('Exception when calling EditorialApi->editorialDraftsPublish: $e\n');
@@ -540,6 +545,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **objectId** | **int**|  | 
  **version** | **int**|  | 
+ **ifMatch** | **String**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] 
+ **editorialDraftsPublishRequest** | [**EditorialDraftsPublishRequest**](EditorialDraftsPublishRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -551,7 +558,62 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **editorialDraftsUpdate**
+> EditorialVersion editorialDraftsUpdate(objectId, version, editorialDraftsUpdateRequest, ifMatch)
+
+Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+
+The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+
+### Example
+```dart
+import 'package:exponentialcms_client/api.dart';
+// TODO Configure HTTP Bearer authorization: bearer
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = EditorialApi();
+final objectId = 56; // int | 
+final version = 56; // int | 
+final editorialDraftsUpdateRequest = EditorialDraftsUpdateRequest(); // EditorialDraftsUpdateRequest | 
+final ifMatch = ifMatch_example; // String | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+
+try {
+    final result = api_instance.editorialDraftsUpdate(objectId, version, editorialDraftsUpdateRequest, ifMatch);
+    print(result);
+} catch (e) {
+    print('Exception when calling EditorialApi->editorialDraftsUpdate: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **objectId** | **int**|  | 
+ **version** | **int**|  | 
+ **editorialDraftsUpdateRequest** | [**EditorialDraftsUpdateRequest**](EditorialDraftsUpdateRequest.md)|  | 
+ **ifMatch** | **String**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] 
+
+### Return type
+
+[**EditorialVersion**](EditorialVersion.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
