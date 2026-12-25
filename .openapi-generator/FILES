@@ -876,5 +876,3 @@ lib/model/workflows_trigger.dart
 lib/model/workflows_triggers.dart
 lib/model/workflows_workflow.dart
 pubspec.yaml
-test/editorial_drafts_publish_request_test.dart
-test/editorial_drafts_update_request_test.dart
