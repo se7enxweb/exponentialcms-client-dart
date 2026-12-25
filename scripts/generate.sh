@@ -13,6 +13,10 @@ mkdir -p build
 python3 scripts/prepare-contract.py "schema/exponential-$CONTRACT.openapi.json" build/contract.json
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
   -i /w/build/contract.json -g dart -c /w/openapi-generator.yaml -o /w/.
+# The generator writes a test stub only when the file does not exist yet, and only then lists it in
+# .openapi-generator/FILES: the next regeneration keeps the stub and drops it from the list. The stubs are left
+# out of the list, so every regeneration writes the same FILES.
+sed -i -E '/^test\/.+_test\.dart$/d' .openapi-generator/FILES
 # pub.dev refuses open constraints: pin the one the generator leaves open (intl)
 sed -i "s/^  intl: any\$/  intl: \x27>=0.17.0 <1.0.0\x27/" pubspec.yaml
 # pub.dev: the issue tracker, and the analyzer findings of the generated client (not ours to edit) left out of its score
