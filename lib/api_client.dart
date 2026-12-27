@@ -825,6 +825,10 @@ class ApiClient {
           return Rating.fromJson(value);
         case 'RichText':
           return RichText.fromJson(value);
+        case 'RichTextCustomTag':
+          return RichTextCustomTag.fromJson(value);
+        case 'RichTextCustomTagAttribute':
+          return RichTextCustomTagAttribute.fromJson(value);
         case 'RichTextLink':
           return RichTextLink.fromJson(value);
         case 'RolesAssignment':

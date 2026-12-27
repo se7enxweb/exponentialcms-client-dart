@@ -17,6 +17,7 @@ class RichText {
     required this.text,
     required this.xml,
     this.links = const [],
+    this.customTags = const [],
   });
 
   /// Rendered HTML, as the site shows it.
@@ -31,6 +32,9 @@ class RichText {
   /// Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader's rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL.
   List<RichTextLink> links;
 
+  /// The custom tags of the stored XML as data, in the order of the document. The same as RichText.customTags in GraphQL.
+  List<RichTextCustomTag> customTags;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -38,7 +42,8 @@ class RichText {
           other.html == html &&
           other.text == text &&
           other.xml == xml &&
-          _deepEquality.equals(other.links, links);
+          _deepEquality.equals(other.links, links) &&
+          _deepEquality.equals(other.customTags, customTags);
 
   @override
   int get hashCode =>
@@ -46,11 +51,12 @@ class RichText {
       (html == null ? 0 : html!.hashCode) +
       (text == null ? 0 : text!.hashCode) +
       (xml == null ? 0 : xml!.hashCode) +
-      (links.hashCode);
+      (links.hashCode) +
+      (customTags.hashCode);
 
   @override
   String toString() =>
-      'RichText[html=$html, text=$text, xml=$xml, links=$links]';
+      'RichText[html=$html, text=$text, xml=$xml, links=$links, customTags=$customTags]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -70,6 +76,7 @@ class RichText {
       json[r'xml'] = null;
     }
     json[r'links'] = this.links;
+    json[r'customTags'] = this.customTags;
     return json;
   }
 
@@ -98,6 +105,7 @@ class RichText {
         text: mapValueOfType<String>(json, r'text'),
         xml: mapValueOfType<String>(json, r'xml'),
         links: RichTextLink.listFromJson(json[r'links']),
+        customTags: RichTextCustomTag.listFromJson(json[r'customTags']),
       );
     }
     return null;
@@ -158,5 +166,6 @@ class RichText {
     'text',
     'xml',
     'links',
+    'customTags',
   };
 }
