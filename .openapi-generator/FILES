@@ -327,6 +327,8 @@ doc/Problem.md
 doc/Range.md
 doc/Rating.md
 doc/RichText.md
+doc/RichTextCustomTag.md
+doc/RichTextCustomTagAttribute.md
 doc/RichTextLink.md
 doc/RolesApi.md
 doc/RolesAssignment.md
@@ -778,6 +780,8 @@ lib/model/problem.dart
 lib/model/range.dart
 lib/model/rating.dart
 lib/model/rich_text.dart
+lib/model/rich_text_custom_tag.dart
+lib/model/rich_text_custom_tag_attribute.dart
 lib/model/rich_text_link.dart
 lib/model/roles_assignment.dart
 lib/model/roles_assignments.dart

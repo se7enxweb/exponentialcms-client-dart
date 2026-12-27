@@ -365,6 +365,8 @@ part 'model/problem.dart';
 part 'model/range.dart';
 part 'model/rating.dart';
 part 'model/rich_text.dart';
+part 'model/rich_text_custom_tag.dart';
+part 'model/rich_text_custom_tag_attribute.dart';
 part 'model/rich_text_link.dart';
 part 'model/roles_assignment.dart';
 part 'model/roles_assignments.dart';
